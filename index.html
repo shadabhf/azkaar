@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#15221E" />
   <title>Daily Azkar &amp; Duas — أذكار الصباح والمساء</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1270,6 +1270,32 @@
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.28); border-radius: 99px; }
+
+    /* Refined reading layout: independent scrolling and anchored counter */
+    .app-shell { max-width: 560px; box-shadow: none; }
+    .top-header { padding: 14px 16px 10px; box-shadow: none; }
+    .category-trigger { border: 1px solid var(--outline); box-shadow: none; border-radius: 14px; }
+    .session-bar { padding: 10px 16px; }
+    .focused-wrapper { padding: 12px 12px 8px; }
+    .focused-card { padding: 0; overflow: hidden; border-radius: 18px; box-shadow: none; }
+    .focused-reading { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 16px; overscroll-behavior: contain; }
+    .tap-btn-area { flex-shrink: 0; padding: 12px; background: var(--surface); border-top: 1px solid var(--outline); }
+    .big-tap-btn { height: 68px; border-radius: 14px; color: var(--on-primary); box-shadow: none; touch-action: manipulation; }
+    .big-tap-btn.is-done { color: #1e1705; }
+    .bottom-nav-bar { border-radius: 0; box-shadow: none; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+    .arabic-box { background: transparent; border: 0; padding: 8px 0; line-height: 1.95; }
+    .list-wrapper { min-height: 0; overscroll-behavior: contain; scroll-padding-top: 12px; }
+    .list-card { flex-shrink: 0; box-shadow: none; border-color: var(--outline); }
+    .list-tap-btn { min-height: 48px; color: var(--on-primary); touch-action: manipulation; }
+    .list-tap-btn.is-done { color: #1e1705; }
+    .big-tap-btn:disabled, .list-tap-btn:disabled { cursor: default; }
+    .tap-counter-badge, .list-count-text { font-variant-numeric: tabular-nums; }
+    .title-badge { line-height: 1.7; box-decoration-break: clone; }
+    .meta-right { min-width: 0; }
+    .ref-text { overflow-wrap: anywhere; }
+    body.theme-light, body.theme-sepia { --gold: #80601b; }
+    button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
@@ -1342,7 +1368,7 @@
               <svg id="vibSettingIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M0 15h2V9H0v6zm3 2h2V7H3v10zm19-8v6h2V9h-2zm-3 8h2V7h-2v10zM16.5 3h-9C6.67 3 6 3.67 6 4.5v15c0 .83.67 1.5 1.5 1.5h9c.83 0 1.5-.67 1.5-1.5v-15c0-.83-.67-1.5-1.5-1.5zM16 19H8V5h8v14z"/></svg>
               <div>
                 <div class="setting-text-title">Vibration Controls</div>
-                <div class="setting-text-sub">App-controlled intensity on target count (3+) with volume/key buttons</div>
+                <div class="setting-text-sub">Vibrate when any Dua reaches its target count</div>
               </div>
             </div>
             <div class="chip-row" id="vibrationChips"></div>
@@ -1438,7 +1464,7 @@
       </div>
     </div>
 
-    <div class="toast" id="toast"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
   <script>
@@ -2064,13 +2090,15 @@
     // =========================================================================
     function triggerAppVibration(intensity) {
       if (intensity === "OFF") return;
+      try {
       if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
         if (intensity === "LIGHT") {
           navigator.vibrate(35);
         } else if (intensity === "STRONG") {
-          navigator.vibrate(180);
+          navigator.vibrate([160, 70, 160]);
         }
       }
+      } catch {}
     }
 
     function showToast(msg) {
@@ -2096,6 +2124,7 @@
     }
 
     function setCurrentIndex(idx, dir = "") {
+      clearTimeout(autoAdvanceTimer);
       const list = getAzkarForCategory(state.selectedCategory);
       if (list.length === 0) return;
       const clamped = Math.max(0, Math.min(idx, list.length - 1));
@@ -2121,39 +2150,38 @@
     // CORE COUNTING LOGIC (Exact match to AzkarScreen.kt)
     // =========================================================================
     function performIncrement(azkar, fromVolumeButton) {
-      const currentCount = state.counts[azkar.id] || 0;
-      const wasCompleted = currentCount >= azkar.targetCount;
-      const newCount = Math.min(currentCount + 1, azkar.targetCount * 10);
-      state.counts[azkar.id] = newCount;
-      saveState();
-
       const list = getAzkarForCategory(state.selectedCategory);
-      const curIdx = getCurrentIndex(state.selectedCategory, list.length);
-
-      // Vibrate ONLY on last count if target >= 3 AND when using volume/key buttons AND vibration != OFF
-      if (!wasCompleted && newCount >= azkar.targetCount) {
-        if (fromVolumeButton && azkar.targetCount >= 3 && state.vibrationIntensity !== "OFF") {
-          triggerAppVibration(state.vibrationIntensity);
-        }
-
-        // Auto-advance to next Dua in Focused mode after 380ms graceful pause
-        if (state.viewMode === "FOCUSED") {
-          clearTimeout(autoAdvanceTimer);
-          autoAdvanceTimer = setTimeout(() => {
-            const latestList = getAzkarForCategory(state.selectedCategory);
-            const latestIdx = getCurrentIndex(state.selectedCategory, latestList.length);
-            if (latestIdx + 1 < latestList.length) {
-              setCurrentIndex(latestIdx + 1, "next");
-            }
-          }, 380);
-        }
-      }
-
+      const idx = list.findIndex(a => a.id === azkar.id);
+      if (idx < 0) return;
+      const currentCount = state.counts[azkar.id] || 0;
+      if (currentCount >= azkar.targetCount) return;
+      const newCount = Math.min(currentCount + 1, azkar.targetCount);
+      state.counts[azkar.id] = newCount;
+      const completed = newCount === azkar.targetCount;
+      const category = state.selectedCategory;
+      const mode = state.viewMode;
+      state.lastIndexByCategory[category] = idx;
+      if (completed) triggerAppVibration(state.vibrationIntensity);
+      saveState();
       slideDirection = "";
       renderMain();
+      if (!completed) return;
+      showToast(idx === list.length - 1 ? "Dua completed" : "Dua completed ✓");
+      clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = setTimeout(() => {
+        if (state.selectedCategory !== category || state.viewMode !== mode ||
+            getCurrentIndex(category, list.length) !== idx ||
+            (state.counts[azkar.id] || 0) < azkar.targetCount) return;
+        if (idx + 1 >= list.length) return;
+        state.lastIndexByCategory[category] = idx + 1;
+        saveState();
+        if (mode === "FOCUSED") setCurrentIndex(idx + 1, "next");
+        else document.getElementById(`list-dua-${idx + 1}`)?.scrollIntoView({behavior: "smooth", block: "start"});
+      }, 380);
     }
 
     function resetAzkar(azkarId) {
+      clearTimeout(autoAdvanceTimer);
       state.counts[azkarId] = 0;
       saveState();
       slideDirection = "";
@@ -2286,6 +2314,10 @@
     function renderMain() {
       const main = document.getElementById("mainArea");
       const list = getAzkarForCategory(state.selectedCategory);
+      const previous = main.querySelector('.list-wrapper');
+      const oldScroll = previous?.dataset.category === state.selectedCategory ? previous.scrollTop : null;
+      const oldCard = main.querySelector('.focused-reading');
+      const oldReading = oldCard?.dataset.dua === list[getCurrentIndex(state.selectedCategory, list.length)]?.id ? oldCard.scrollTop : 0;
 
       if (list.length === 0) {
         main.innerHTML = `
@@ -2302,8 +2334,11 @@
 
       if (state.viewMode === "LIST") {
         renderListMode(main, list);
+        const wrapper = main.querySelector(".list-wrapper");
+        if (oldScroll !== null) wrapper.scrollTop = oldScroll;
       } else {
         renderFocusedMode(main, list);
+        main.querySelector(".focused-reading").scrollTop = oldReading;
       }
     }
 
@@ -2357,7 +2392,7 @@
 
         <div class="focused-wrapper">
           <div class="focused-card ${isDone ? 'is-done' : ''} ${animClass}" id="focusedCard">
-            <div>
+            <div class="focused-reading" data-dua="${escapeHtml(dua.id)}">
               <div class="card-meta-row">
                 <div class="meta-badges">${titleBadgeHtml}${customBadgeHtml}</div>
                 <div class="meta-right">${refHtml}${resetHtml}</div>
@@ -2369,12 +2404,12 @@
             </div>
 
             <div class="tap-btn-area">
-              <button type="button" class="big-tap-btn ${isDone ? 'is-done' : ''}" id="btnFocusedTap">
+              <button type="button" class="big-tap-btn ${isDone ? 'is-done' : ''}" id="btnFocusedTap" ${isDone ? "disabled" : ""}>
                 <div class="tap-btn-left">
                   <div class="tap-icon-circle">${isDone ? ICONS.check : ICONS.touch}</div>
                   <div>
                     <div class="tap-main-label">${isDone ? 'Completed! (Target Met)' : 'Tap to Count (+1)'}</div>
-                    <div class="tap-sub-label">${isDone ? 'Auto-advancing to next...' : `Target: ${dua.targetCount} times`}</div>
+                    <div class="tap-sub-label">${isDone ? 'Target reached' : `Target: ${dua.targetCount} times`}</div>
                   </div>
                 </div>
                 <div class="tap-counter-badge">${count} / ${dua.targetCount}</div>
@@ -2432,7 +2467,7 @@
         const cardPct = Math.min(100, Math.round((count / azkar.targetCount) * 100));
 
         return `
-          <div class="list-card ${isDone ? 'is-done' : ''}">
+          <div id="list-dua-${idx}" class="list-card ${isDone ? 'is-done' : ''}">
             ${state.showTitle && azkar.title ? `<div style="margin-bottom:10px"><span class="title-badge ${isRTLText(azkar.title) ? 'arabic' : ''}">${escapeHtml(azkar.title)}</span></div>` : ''}
             <div class="card-meta-row" style="margin-bottom:10px">
               <div class="meta-badges">
@@ -2455,7 +2490,7 @@
             <div class="list-card-progress"><div class="list-card-progress-fill" style="width:${cardPct}%"></div></div>
             <div class="list-card-footer">
               <span class="list-count-text">${count} / ${azkar.targetCount}</span>
-              <button type="button" class="list-tap-btn" data-inc="${azkar.id}">
+              <button type="button" class="list-tap-btn" data-inc="${azkar.id}" ${isDone ? "disabled" : ""}>
                 ${isDone ? ICONS.check : ICONS.touch}
                 <span>${isDone ? 'Done' : 'Tap (+1)'}</span>
               </button>
@@ -2472,7 +2507,7 @@
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
         </div>
-        <div class="list-wrapper">
+        <div class="list-wrapper" data-category="${state.selectedCategory}">
           <div class="focused-banner" id="btnSwitchFocusedBanner">
             <div style="display:flex;align-items:center;gap:10px">
               <span style="color:var(--gold)">${ICONS.focus}</span>
