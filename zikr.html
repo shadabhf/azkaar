@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#15221E" />
+  <title>Daily Azkar &amp; Duas — أذكار الصباح والمساء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Noto+Naskh+Arabic:wght@400..700&family=Noto+Sans+Arabic:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-deep: #0C241E;
+      --emerald-dark: #13362C;
+      --emerald-primary: #2D5A4C;
+      --emerald-medium: #3B7261;
+      --emerald-bright: #4FA089;
+      --emerald-light: #D4EFE7;
+      --emerald-container: #1B3D34;
+
+      --gold: #D4AF37;
+      --gold-muted: #A68738;
+      --gold-light: #F9F3E3;
+      --gold-container: #382F19;
+      --gold-border: #6B5829;
+
+      /* Dark Theme (Default - matches QuranAppTheme DarkColorScheme) */
+      --bg: #0E1614;
+      --surface: #15221E;
+      --surface-elevated: #1A2B26;
+      --surface-variant: #1F332D;
+      --primary: #4FA089;
+      --on-primary: #071B16;
+      --primary-container: #1B3D34;
+      --on-primary-container: #D4EFE7;
+      --on-surface: #F2F6F4;
+      --on-surface-variant: #A0B2AC;
+      --text-muted: #6C7E77;
+      --outline: #243B33;
+      --outline-subtle: #1B2C26;
+      --done-badge-bg: rgba(12, 36, 30, 0.25);
+      --done-badge-fg: #4FA089;
+      --done-badge-border: rgba(79, 160, 137, 0.35);
+    }
+
+    body.theme-light {
+      --bg: #F7F9F8;
+      --surface: #FFFFFF;
+      --surface-elevated: #FFFFFF;
+      --surface-variant: #EDF2F0;
+      --primary: #2D5A4C;
+      --on-primary: #FFFFFF;
+      --primary-container: #EDF2F0;
+      --on-primary-container: #0C241E;
+      --on-surface: #1A1C1B;
+      --on-surface-variant: #5F6368;
+      --text-muted: #8D9994;
+      --outline: #E1E9E4;
+      --outline-subtle: #E1E9E4;
+      --done-badge-bg: rgba(12, 36, 30, 0.12);
+      --done-badge-fg: #0C241E;
+      --done-badge-border: rgba(12, 36, 30, 0.28);
+    }
+
+    body.theme-sepia {
+      --bg: #F5EEDB;
+      --surface: #EDE4CF;
+      --surface-elevated: #EDE4CF;
+      --surface-variant: #E3D8BF;
+      --primary: #0C241E;
+      --on-primary: #FFFFFF;
+      --primary-container: #E3D8BF;
+      --on-primary-container: #0C241E;
+      --on-surface: #332B1E;
+      --on-surface-variant: #615542;
+      --text-muted: #8A7C66;
+      --outline: #DCCEAF;
+      --outline-subtle: #DCCEAF;
+      --done-badge-bg: rgba(12, 36, 30, 0.12);
+      --done-badge-fg: #0C241E;
+      --done-badge-border: rgba(12, 36, 30, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: #070C0A;
+      color: var(--on-surface);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    body.theme-light, body.theme-sepia {
+      background: var(--bg);
+    }
+
+    .arabic {
+      font-family: 'Noto Sans Arabic', 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+      direction: rtl;
+      font-weight: 400;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+    }
+
+    /* TOP APP HEADER */
+    .top-header {
+      background: var(--surface);
+      padding: 10px 16px 8px;
+      z-index: 20;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .title-group h1 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 26px;
+      color: var(--on-surface);
+    }
+
+    .title-group .subtitle-ar {
+      font-size: 13px;
+      color: var(--gold);
+      line-height: 20px;
+      display: block;
+      text-align: left;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: color-mix(in srgb, var(--primary-container) 60%, transparent);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.12s, color 0.18s;
+    }
+
+    .icon-circle-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-circle-btn.active {
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold);
+    }
+
+    .icon-circle-btn.vib-light {
+      background: rgba(212, 175, 55, 0.2);
+      color: rgba(212, 175, 55, 0.72);
+    }
+
+    .icon-circle-btn.vib-off {
+      color: color-mix(in srgb, var(--on-surface-variant) 50%, transparent);
+    }
+
+    /* COLLAPSIBLE SETTINGS PANEL */
+    .settings-collapse {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.28s ease, opacity 0.22s ease, margin-top 0.22s ease;
+    }
+
+    .settings-collapse.open {
+      max-height: 540px;
+      opacity: 1;
+      margin-top: 10px;
+    }
+
+    .settings-card {
+      background: color-mix(in srgb, var(--surface-variant) 78%, transparent);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 58vh;
+      overflow-y: auto;
+      border: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
+    }
+
+    .settings-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.2px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 0;
+      cursor: pointer;
+    }
+
+    .setting-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .setting-left svg {
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .setting-text-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 18px;
+    }
+
+    .setting-text-sub {
+      font-size: 11px;
+      color: var(--on-surface-variant);
+      line-height: 15px;
+    }
+
+    /* Material 3 Toggle Switch */
+    .m3-switch {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--on-surface-variant) 28%, transparent);
+      border: 1.5px solid color-mix(in srgb, var(--on-surface-variant) 45%, transparent);
+      transition: background 0.2s, border-color 0.2s;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .m3-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--on-surface-variant);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .m3-switch.checked {
+      background: rgba(212, 175, 55, 0.35);
+      border-color: var(--gold);
+    }
+
+    .m3-switch.checked::after {
+      transform: translateX(18px);
+      background: var(--gold);
+    }
+
+    /* Filter Chips (Vibration & Theme) */
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .filter-chip {
+      flex: 1;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--on-surface-variant) 32%, transparent);
+      background: transparent;
+      color: var(--on-surface);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .filter-chip.selected {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .filter-chip svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .settings-footer-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
+    }
+
+    .small-action-btn {
+      flex: 1;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .small-action-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* CATEGORY DROPDOWN SELECTOR */
+    .category-box {
+      position: relative;
+      margin-top: 10px;
+    }
+
+    .category-trigger {
+      width: 100%;
+      background: color-mix(in srgb, var(--surface-variant) 60%, transparent);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 16px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      transition: background 0.16s;
+    }
+
+    .category-trigger:active {
+      background: color-mix(in srgb, var(--surface-variant) 85%, transparent);
+    }
+
+    .cat-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cat-icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cat-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-title-en {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 21px;
+    }
+
+    .cat-count-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.15);
+      border: 0.6px solid rgba(212, 175, 55, 0.35);
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+
+    .cat-title-ar {
+      font-size: 13px;
+      color: var(--gold);
+      display: block;
+      text-align: left;
+      line-height: 19px;
+    }
+
+    .cat-arrow-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cat-arrow-circle svg {
+      transition: transform 0.22s ease;
+    }
+
+    .category-box.open .cat-arrow-circle svg {
+      transform: rotate(180deg);
+    }
+
+    .cat-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      z-index: 60;
+      display: none;
+    }
+
+    .category-box.open .cat-dropdown-menu {
+      display: block;
+      animation: fadeScale 0.16s ease;
+    }
+
+    @keyframes fadeScale {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .cat-dropdown-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 40%, transparent);
+    }
+
+    .cat-dropdown-item:last-child {
+      border-bottom: none;
+    }
+
+    .cat-dropdown-item.selected {
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .cat-dropdown-item:hover {
+      background: color-mix(in srgb, var(--surface-variant) 50%, transparent);
+    }
+
+    .cat-drop-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cat-drop-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-variant);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cat-dropdown-item.selected .cat-drop-icon {
+      background: rgba(212, 175, 55, 0.25);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--gold);
+    }
+
+    .cat-drop-en {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .cat-dropdown-item.selected .cat-drop-en {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .cat-drop-sub {
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+
+    .cat-dropdown-item.selected .cat-drop-sub {
+      color: rgba(212, 175, 55, 0.85);
+    }
+
+    /* SESSION PROGRESS BAR */
+    .session-bar {
+      background: color-mix(in srgb, var(--surface-variant) 35%, transparent);
+      border-bottom: 0.6px solid color-mix(in srgb, var(--outline) 50%, transparent);
+      padding: 8px 16px;
+      flex-shrink: 0;
+    }
+
+    .session-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .session-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dua-index-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .done-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 7px;
+      border-radius: 8px;
+      background: var(--done-badge-bg);
+      border: 1px solid var(--done-badge-border);
+      color: var(--done-badge-fg);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .session-completed-text {
+      font-size: 11.5px;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--surface-variant);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: width 0.25s ease;
+    }
+
+    /* MAIN CONTENT AREA */
+    .main-area {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* FOCUSED 1-DUA MODE */
+    .focused-wrapper {
+      flex: 1;
+      min-height: 0;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .focused-card {
+      flex: 1;
+      min-height: 0;
+      background: var(--surface);
+      border-radius: 22px;
+      border: 1.2px solid color-mix(in srgb, var(--outline) 65%, transparent);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 18px;
+      justify-content: space-between;
+      transition: border-color 0.22s ease;
+    }
+
+    .focused-card.is-done {
+      border-color: var(--gold);
+    }
+
+    @keyframes slideFromRight {
+      from { opacity: 0; transform: translateX(26px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideFromLeft {
+      from { opacity: 0; transform: translateX(-26px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .anim-next { animation: slideFromRight 0.22s ease; }
+    .anim-prev { animation: slideFromLeft 0.22s ease; }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .title-badge {
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .dua-num-badge {
+      background: color-mix(in srgb, var(--primary-container) 60%, transparent);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .custom-badge {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ref-text {
+      font-size: 11px;
+      color: var(--on-surface-variant);
+    }
+
+    .reset-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .reset-icon-btn:hover {
+      background: color-mix(in srgb, var(--surface-variant) 50%, transparent);
+      color: var(--on-surface);
+    }
+
+    .arabic-box {
+      width: 100%;
+      background: color-mix(in srgb, var(--surface-variant) 35%, transparent);
+      border: 0.6px solid color-mix(in srgb, var(--outline) 50%, transparent);
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 25px;
+      line-height: 44px;
+      color: var(--on-surface);
+      text-align: right;
+      white-space: pre-line;
+      word-spacing: 2px;
+    }
+
+    .transliteration-text {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(212, 175, 55, 0.95);
+      line-height: 22px;
+    }
+
+    .translation-box {
+      margin-top: 10px;
+      background: color-mix(in srgb, var(--surface-variant) 22%, transparent);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 23px;
+      color: var(--on-surface-variant);
+    }
+
+    .translation-box.rtl-text {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Noto Sans Arabic', 'Amiri', 'Noto Nastaliq Urdu', serif;
+      font-size: 16px;
+      line-height: 28px;
+    }
+
+    .virtue-box {
+      margin-top: 10px;
+      display: inline-block;
+      background: color-mix(in srgb, var(--primary-container) 55%, transparent);
+      color: var(--on-primary-container);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
+    }
+
+    /* BIG TACTILE TAP COUNTER BUTTON */
+    .tap-btn-area {
+      padding-top: 16px;
+    }
+
+    .big-tap-btn {
+      width: 100%;
+      height: 72px;
+      border-radius: 20px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.1s ease, background 0.2s ease;
+      user-select: none;
+    }
+
+    .big-tap-btn:active {
+      transform: scale(0.985);
+    }
+
+    .big-tap-btn.is-done {
+      background: var(--gold);
+      color: #1E1705;
+    }
+
+    .tap-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .tap-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .big-tap-btn.is-done .tap-icon-circle {
+      background: rgba(30, 23, 5, 0.15);
+    }
+
+    .tap-main-label {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 20px;
+    }
+
+    .tap-sub-label {
+      font-size: 11px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .tap-counter-badge {
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 16px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .big-tap-btn.is-done .tap-counter-badge {
+      background: rgba(30, 23, 5, 0.18);
+    }
+
+    /* BOTTOM NAVIGATION BAR (Focused Mode) */
+    .bottom-nav-bar {
+      background: var(--surface);
+      border-top: 0.6px solid color-mix(in srgb, var(--outline) 65%, transparent);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 10px 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-prev-btn {
+      border: 1px solid color-mix(in srgb, var(--on-surface-variant) 40%, transparent);
+      background: transparent;
+      color: var(--primary);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .nav-prev-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .nav-jump-pill {
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .nav-next-btn {
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: 14px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-next-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* FULL LIST MODE */
+    .list-wrapper {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .focused-banner {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .list-card {
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .list-card.is-done {
+      border-color: rgba(212, 175, 55, 0.8);
+    }
+
+    .list-card-progress {
+      margin: 14px 0 12px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--surface-variant);
+      overflow: hidden;
+    }
+
+    .list-card-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.2s;
+    }
+
+    .list-card.is-done .list-card-progress-fill {
+      background: var(--gold);
+    }
+
+    .list-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .list-count-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .list-card.is-done .list-count-text {
+      color: var(--gold);
+    }
+
+    .list-tap-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 22px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .list-card.is-done .list-tap-btn {
+      background: var(--gold);
+      color: #1E1705;
+    }
+
+    /* MODAL BOTTOM SHEET (JUMP & ADD CUSTOM DUA) */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .bottom-sheet {
+      width: 100%;
+      background: var(--surface);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 12px 18px 20px;
+      max-height: 76dvh;
+      display: flex;
+      flex-direction: column;
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 2px;
+      background: color-mix(in srgb, var(--on-surface-variant) 40%, transparent);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .sheet-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .jump-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 6px;
+    }
+
+    .jump-item {
+      width: 100%;
+      border: 1px solid transparent;
+      background: color-mix(in srgb, var(--surface-variant) 42%, transparent);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .jump-item.selected {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold);
+    }
+
+    .jump-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .jump-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .jump-item.is-done .jump-circle {
+      background: var(--gold);
+      color: #1E1705;
+    }
+
+    .jump-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .jump-item-title {
+      font-size: 13.5px;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .jump-item.selected .jump-item-title {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .jump-item-ar {
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left;
+    }
+
+    .jump-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .jump-item.is-done .jump-count {
+      color: var(--gold);
+    }
+
+    /* CUSTOM DUA FORM */
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: 4px;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      background: var(--surface-variant);
+      border: 1px solid var(--outline);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .primary-full-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      background: var(--gold);
+      color: #1E1705;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    /* EMPTY STATE */
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 28px;
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    /* TOAST */
+    .toast {
+      position: absolute;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: rgba(12, 36, 30, 0.96);
+      color: #F2F6F4;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 120;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.28); border-radius: 99px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- TOP APP HEADER -->
+    <header class="top-header">
+      <div class="title-row">
+        <div class="title-group">
+          <h1>Daily Azkar &amp; Duas</h1>
+          <span class="subtitle-ar arabic">أذكار الصباح والمساء والأدعية النبوية</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-circle-btn" id="btnQuickVibration" title="Cycle Vibration (Off / Light / Strong)" aria-label="Toggle Vibration"></button>
+          <button class="icon-circle-btn" id="btnSettingsToggle" title="Azkar Settings" aria-label="Azkar Settings"></button>
+        </div>
+      </div>
+
+      <!-- COLLAPSIBLE SETTINGS PANEL -->
+      <div class="settings-collapse" id="settingsCollapse">
+        <div class="settings-card">
+          <div class="settings-heading">Azkar Reading Preferences</div>
+
+          <div class="setting-row" id="rowShowTitle">
+            <div class="setting-left">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4v3h5.5v12h3V7H19V4z"/></svg>
+              <div>
+                <div class="setting-text-title">Show Titles / Headings</div>
+                <div class="setting-text-sub arabic" style="text-align:left">دعاؤں کے عنوانات دکھائیں</div>
+              </div>
+            </div>
+            <div class="m3-switch" id="switchShowTitle"></div>
+          </div>
+
+          <div class="setting-row" id="rowShowTranslation">
+            <div class="setting-left">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg>
+              <div>
+                <div class="setting-text-title">Show Translation</div>
+                <div class="setting-text-sub arabic" style="text-align:left">ترجمہ دکھائیں</div>
+              </div>
+            </div>
+            <div class="m3-switch" id="switchShowTranslation"></div>
+          </div>
+
+          <div class="setting-row" id="rowVolumeCount">
+            <div class="setting-left">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
+              <div>
+                <div class="setting-text-title">Count with Volume / Keys</div>
+                <div class="setting-text-sub">+ and - (or Space / ArrowUp) will increment count</div>
+              </div>
+            </div>
+            <div class="m3-switch" id="switchVolumeCount"></div>
+          </div>
+
+          <div class="setting-row" id="rowKeepAwake">
+            <div class="setting-left">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 1.01 7 1c-1.1 0-1.99.9-1.99 2v18c0 1.1.89 2 1.99 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+              <div>
+                <div class="setting-text-title">Keep Screen Active (3+ min)</div>
+                <div class="setting-text-sub">Prevent display from sleeping during Azkar</div>
+              </div>
+            </div>
+            <div class="m3-switch" id="switchKeepAwake"></div>
+          </div>
+
+          <!-- Vibration Intensity Controls -->
+          <div>
+            <div class="setting-left">
+              <svg id="vibSettingIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M0 15h2V9H0v6zm3 2h2V7H3v10zm19-8v6h2V9h-2zm-3 8h2V7h-2v10zM16.5 3h-9C6.67 3 6 3.67 6 4.5v15c0 .83.67 1.5 1.5 1.5h9c.83 0 1.5-.67 1.5-1.5v-15c0-.83-.67-1.5-1.5-1.5zM16 19H8V5h8v14z"/></svg>
+              <div>
+                <div class="setting-text-title">Vibration Controls</div>
+                <div class="setting-text-sub">App-controlled intensity on target count (3+) with volume/key buttons</div>
+              </div>
+            </div>
+            <div class="chip-row" id="vibrationChips"></div>
+          </div>
+
+          <!-- Theme & View Mode -->
+          <div>
+            <div class="setting-text-sub" style="margin-bottom:4px;font-weight:600">Theme</div>
+            <div class="chip-row" id="themeChips"></div>
+          </div>
+
+          <div class="settings-footer-actions">
+            <button class="small-action-btn" id="btnToggleViewMode"></button>
+            <button class="small-action-btn" id="btnOpenAddCustom">+ Add Custom Dua</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMINENT CATEGORY DROPDOWN SELECTOR -->
+      <div class="category-box" id="categoryBox">
+        <button class="category-trigger" id="categoryTrigger" type="button">
+          <div class="cat-left">
+            <div class="cat-icon-circle" id="selectedCatIcon"></div>
+            <div>
+              <div class="cat-title-line">
+                <span class="cat-title-en" id="selectedCatEn">Morning Azkar</span>
+                <span class="cat-count-pill" id="selectedCatCount">26 Duas</span>
+              </div>
+              <span class="cat-title-ar arabic" id="selectedCatAr">أذكار الصباح</span>
+            </div>
+          </div>
+          <div class="cat-arrow-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </div>
+        </button>
+        <div class="cat-dropdown-menu" id="categoryDropdownMenu"></div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area" id="mainArea"></main>
+
+    <!-- JUMP TO DUA MODAL BOTTOM SHEET -->
+    <div class="modal-backdrop" id="jumpModal">
+      <div class="bottom-sheet" onclick="event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span class="sheet-title" id="jumpSheetTitle">Jump to Dua</span>
+          <span class="sheet-sub" id="jumpSheetCompleted">0 Completed</span>
+        </div>
+        <div class="jump-list" id="jumpList"></div>
+      </div>
+    </div>
+
+    <!-- ADD CUSTOM DUA MODAL -->
+    <div class="modal-backdrop" id="customModal">
+      <div class="bottom-sheet" onclick="event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span class="sheet-title">Add Custom Dua / Zikr</span>
+          <button class="reset-icon-btn" id="btnCloseCustom" aria-label="Close">✕</button>
+        </div>
+        <form id="customDuaForm" style="overflow-y:auto">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-select" id="customCategory">
+              <option value="MORNING">Morning Azkar (أذكار الصباح)</option>
+              <option value="EVENING">Evening Azkar (أذكار المساء)</option>
+              <option value="AFTER_PRAYER">After Salah Azkar (أذكار بعد الصلاة)</option>
+              <option value="SLEEP">Night &amp; Sleep Azkar (أذكار النوم)</option>
+              <option value="TASBEEH">Daily Tasbeeh (التسبيح اليومي)</option>
+              <option value="DUAS" selected>Prophetic Duas (أدعية نبوية)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Title (Optional)</label>
+            <input class="form-input" id="customTitle" placeholder="e.g., Dua for Guidance" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Arabic Text *</label>
+            <textarea class="form-textarea arabic" id="customArabic" required placeholder="رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Translation (Optional)</label>
+            <textarea class="form-textarea" id="customTranslation" placeholder="Meaning / Translation"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Target Count</label>
+            <input class="form-input" id="customTarget" type="number" min="1" max="1000" value="3" />
+          </div>
+          <button class="primary-full-btn" type="submit">Save Custom Dua</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ICONS (Exact Material Icons SVG paths)
+    // =========================================================================
+    const ICONS = {
+      vibration: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M0 15h2V9H0v6zm3 2h2V7H3v10zm19-8v6h2V9h-2zm-3 8h2V7h-2v10zM16.5 3h-9C6.67 3 6 3.67 6 4.5v15c0 .83.67 1.5 1.5 1.5h9c.83 0 1.5-.67 1.5-1.5v-15c0-.83-.67-1.5-1.5-1.5zM16 19H8V5h8v14z"/></svg>',
+      settings: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>',
+      tune: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>',
+      sun: '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7 1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91 1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>',
+      evening: '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M11.1 12.08c-2.33-4.51-.5-8.48.53-10.07C6.27 2.2 1.98 6.59 1.98 12c0 .14.02.28.02.42.62-.27 1.29-.42 2-.42 1.66 0 3.18.83 4.1 2.15A4.01 4.01 0 0 1 11 18c0 1.52-.87 2.83-2.12 3.51.98.32 2.03.5 3.11.5 3.5 0 6.58-1.8 8.37-4.52-2.36.23-6.98-.97-9.26-5.41z"/></svg>',
+      mosque: '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M6.12 8.01C7.07 6.83 8.51 5.95 10 5.19V3h4v2.19c1.49.76 2.93 1.64 3.88 2.82C18.58 8.88 19 9.97 19 11.1V21h-5v-5a2 2 0 1 0-4 0v5H5v-9.9c0-1.13.42-2.22 1.12-3.09zM12 1l-2 2h4l-2-2z"/></svg>',
+      sleep: '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12.34 2.02C6.59 1.82 2 6.42 2 12c0 5.52 4.48 10 10 10 3.71 0 6.93-2.02 8.66-5.02-7.51-.25-12.09-8.43-8.32-14.96z"/></svg>',
+      tasbeeh: '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg>',
+      duas: '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>',
+      check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>',
+      checkCircle: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>',
+      focus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M5 15H3v4c0 1.1.9 2 2 2h4v-2H5v-4zM5 5h4V3H5c-1.1 0-2 .9-2 2v4h2V5zm14-2h-4v2h4v4h2V5c0-1.1-.9-2-2-2zm0 16h-4v2h4c1.1 0 2-.9 2-2v-4h-2v4zM12 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>',
+      refresh: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>',
+      touch: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>',
+      arrowBack: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>',
+      arrowFwd: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>',
+      viewAgenda: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H5c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-4c0-1.1-.9-2-2-2zm0-10H5c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>'
+    };
+
+    // =========================================================================
+    // CATEGORIES & COMPLETE AZKAR DATA (All 77 Authentic Duas from Azkar.kt)
+    // =========================================================================
+    const CATEGORIES = [
+      { key: "MORNING", id: "morning", titleEnglish: "Morning Azkar", titleArabic: "أذكار الصباح", icon: "sun" },
+      { key: "EVENING", id: "evening", titleEnglish: "Evening Azkar", titleArabic: "أذكار المساء", icon: "evening" },
+      { key: "AFTER_PRAYER", id: "after_prayer", titleEnglish: "After Salah Azkar", titleArabic: "أذكار بعد الصلاة", icon: "mosque" },
+      { key: "SLEEP", id: "sleep", titleEnglish: "Night & Sleep Azkar", titleArabic: "أذكار النوم", icon: "sleep" },
+      { key: "TASBEEH", id: "tasbeeh", titleEnglish: "Daily Tasbeeh", titleArabic: "التسبيح اليومي", icon: "tasbeeh" },
+      { key: "DUAS", id: "duas", titleEnglish: "Prophetic Duas", titleArabic: "أدعية نبوية", icon: "duas" }
+    ];
+
+    const BUILTIN_AZKAR = [
+      // ===================== MORNING AZKAR (26) =====================
+      {
+        id: "m_1", category: "MORNING", title: "آیۃ الکرسی",
+        arabicText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nاَللّٰهُ لَاۤ اِلٰهَ اِلَّا هُوَ الْحَـىُّ الْقَيُّوْمُ، لَا تَاْخُذُهٗ سِنَةٌ وَّ لَا نَوْمٌ، لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ، مَنْ ذَا الَّذِىْ يَشْفَعُ عِنْدَهٗۤ اِلَّا بِاِذْنِهٖ، يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَ مَا خَلْفَهُمْ، وَ لَا يُحِيْطُوْنَ بِشَىْءٍ مِّنْ عِلْمِهٖۤ اِلَّا بِمَا شَآءَ، وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ، وَ لَا يَــئُوْدُهٗ حِفْظُهُمَا، وَ هُوَ الْعَلِىُّ الْعَظِيْمُ.",
+        translation: "اللہ کے سوا کوئی معبود نہیں، وہ زندہ اور سب کو قائم رکھنے والا ہے۔ اسے نہ اونگھ آتی ہے اور نہ نیند۔ جو کچھ آسمانوں اور زمین میں ہے سب اسی کا ہے۔",
+        targetCount: 1
+      },
+      {
+        id: "m_2", category: "MORNING", title: "سورۃ الاخلاص",
+        arabicText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nقُلْ هُوَ اللّٰهُ اَحَدٌ ۞ اَللّٰهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَ لَمْ يُوْلَدْ ۞ وَ لَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ.",
+        translation: "کہہ دیجئے: وہ اللہ ایک ہے۔ اللہ بے نیاز ہے۔ نہ اس کی کوئی اولاد ہے اور نہ وہ کسی کی اولاد ہے، اور کوئی اس کے برابر نہیں۔",
+        targetCount: 3
+      },
+      {
+        id: "m_3", category: "MORNING", title: "سورۃ الفلق",
+        arabicText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nقُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۞ مِنْ شَرِّ مَا خَلَقَ ۞ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ ۞ وَ مِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ ۞ وَ مِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ.",
+        translation: "کہہ دیجئے: میں صبح کے رب کی پناہ مانگتا ہوں، اس کی پیدا کی ہوئی چیزوں کے شر سے، اور رات کے اندھیرے کے شر سے، اور جادو کرنے والوں کے شر سے، اور حسد کرنے والے کے شر سے۔",
+        targetCount: 3
+      },
+      {
+        id: "m_4", category: "MORNING", title: "سورۃ الناس",
+        arabicText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nقُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ اِلٰهِ النَّاسِ ۞ مِنْ شَرِّ الْوَسْوَاسِ الْخَـنَّاسِ ۞ الَّذِىْ يُوَسْوِسُ فِىْ صُدُوْرِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَ النَّاسِ.",
+        translation: "کہہ دیجئے: میں لوگوں کے رب، لوگوں کے بادشاہ اور لوگوں کے معبود کی پناہ مانگتا ہوں، وسوسہ ڈالنے والے کے شر سے، جو لوگوں کے دلوں میں وسوسے ڈالتا ہے۔",
+        targetCount: 3
+      },
+      {
+        id: "m_5", category: "MORNING", title: "صبح کی دعا",
+        arabicText: "اَصْبَحْنَا وَ اَصْبَحَ الْمُلْكُ لِلّٰهِ وَ الْحَمْدُ لِلّٰهِ، وَ لَا اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ المُلْكُ وَ لَهُ الْحَمْدُ وَ هُوَ عَلٰى كُلِّ شَیْءٍ قَدِيْرٌ، اَسْاَلُكَ خَيْرَ مَا فِیْ هٰذَا الْيَوْمِ وَ خَيْرَ مَا بَعْدَهٗ، وَ اَعُوْذُ بِكَ مِنْ شَرِّ مَا فِیْ هٰذَا الْيَوْمِ وَ شَرِّ مَا بَعْدَهٗ، وَ اَعُوْذُ بِكَ مِنَ الكَسَلِ وَ سُوْءِ الْكِبَرِ، وَ اَعُوْذُ بِكَ مِنْ عَذَابِ النَّارِ وَ عَذَابِ القَبْرِ.",
+        translation: "ہم نے صبح کی اور تمام بادشاہی اللہ ہی کی ہے۔ تمام تعریفیں اللہ کے لیے ہیں۔ اے اللہ! میں تجھ سے آج کے دن اور اس کے بعد کی بھلائی مانگتا ہوں اور اس کے شر سے پناہ مانگتا ہوں۔",
+        targetCount: 1
+      },
+      {
+        id: "m_6", category: "MORNING", title: "اللّٰہم بک اصبحنا",
+        arabicText: "اَللّٰهُمَّ بِكَ اَصْبَحْنَا وَ بِكَ اَمْسَيْنَا، وَ بِكَ نَحْيَا وَ بِكَ نَمُوْتُ وَ اِلَيْكَ الْمَصِيْرُ.",
+        translation: "اے اللہ! تیری ہی مدد سے ہم نے صبح کی، تیری ہی مدد سے شام کرتے ہیں، تیرے ہی حکم سے جیتے اور مرتے ہیں اور تیری ہی طرف لوٹنا ہے۔",
+        targetCount: 1
+      },
+      {
+        id: "m_7", category: "MORNING", title: "سید الاستغفار",
+        arabicText: "اَللّٰهُمَّ اَنْتَ رَبِّیْ، لَا اِلٰهَ اِلَّا اَنْتَ، خَلَقْتَنِیْ وَ اَنَا عَبْدُكَ، وَ اَنَا عَلٰی عَهْدِكَ وَ وَعْدِكَ مَا اسْتَطَعْتُ، اَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، اَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَیَّ، وَ اَبُوْءُ لَكَ بِذَنْبِیْ فَاغْفِرْ لِیْ، فَاِنَّهٗ لَا يَغْفِرُ الذُّنُوْبَ اِلَّا اَنْتَ.",
+        translation: "اے اللہ! تو میرا رب ہے، تیرے سوا کوئی معبود نہیں۔ تو نے مجھے پیدا کیا اور میں تیرا بندہ ہوں۔ میں اپنے گناہ کا اقرار کرتا ہوں، پس مجھے بخش دے کیونکہ تیرے سوا کوئی گناہ معاف نہیں کرتا۔",
+        targetCount: 1
+      },
+      {
+        id: "m_8", category: "MORNING", title: "گواہی کی دعا",
+        arabicText: "اَللّٰهُمَّ اِنِّیْ اَصْبَحْتُ اُشْهِدُكَ وَ اُشْهِدُ حَمَلَةَ عَرْشِكَ، وَ مَلَائِكَتَكَ وَ جَمِيْعَ خَلْقِكَ، اَنَّكَ اَنْتَ اللّٰهُ لَا اِلٰهَ اِلَّا اَنْتَ وَحْدَكَ لَا شَرِيْكَ لَكَ، وَ اَنَّ مُحَمَّدًا عَبْدُكَ وَ رَسُوْلُكَ.",
+        translation: "اے اللہ! میں تجھے، تیرے عرش اٹھانے والے فرشتوں کو اور تمام مخلوق کو گواہ بناتا ہوں کہ تو ہی اللہ ہے، تیرا کوئی شریک نہیں، اور محمد ﷺ تیرے بندے اور رسول ہیں۔",
+        targetCount: 4
+      },
+      {
+        id: "m_9", category: "MORNING", title: "نعمت کی دعا",
+        arabicText: "اَللّٰهُمَّ مَا اَصْبَحَ بِیْ مِنْ نِّعْمَةٍ اَوْ بِاَحَدٍ مِّنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ، لَا شَرِيْكَ لَكَ، فَلَكَ الْحَمْدُ وَ لَكَ الشُّكْرُ.",
+        translation: "اے اللہ! جو بھی نعمت آج صبح مجھے یا تیری مخلوق میں سے کسی کو حاصل ہے، وہ صرف تیری طرف سے ہے۔ تیرا کوئی شریک نہیں، پس تمام تعریف اور شکر تیرے لیے ہے۔",
+        targetCount: 1
+      },
+      {
+        id: "m_10", category: "MORNING", title: "جسمانی عافیت کی دعا",
+        arabicText: "اَللّٰهُمَّ عَافِنِیْ فِیْ بَدَنِیْ، اَللّٰهُمَّ عَافِنِیْ فِیْ سَمْعِیْ، اَللّٰهُمَّ عَافِنِیْ فِیْ بَصَرِیْ، لَا اِلٰهَ اِلَّا اَنْتَ.",
+        translation: "اے اللہ! میرے جسم، میری سماعت اور میری بصارت میں عافیت عطا فرما۔ تیرے سوا کوئی معبود نہیں۔",
+        targetCount: 3
+      },
+      {
+        id: "m_11", category: "MORNING", title: "کفر اور قبر کے عذاب سے پناہ",
+        arabicText: "اَللّٰهُمَّ اِ نِّیْ اَعُوْذُ بِكَ مِنَ الْكُفْرِ وَ الْفَقْرِ، وَ اَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا اِلٰهَ اِلَّا اَنْتَ.",
+        translation: "اے اللہ! میں کفر، فقر اور عذاب قبر سے تیری پناہ مانگتا ہوں۔ تیرے سوا کوئی معبود نہیں۔",
+        targetCount: 3
+      },
+      {
+        id: "m_12", category: "MORNING", title: "حسبی اللہ",
+        arabicText: "حَسْبِیَ اللّٰهُ لَا اِلٰهَ اِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَ هُوَ رَبُّ الْعَرْشِ الْعَظِيْمِ.",
+        translation: "میرے لیے اللہ کافی ہے، اس کے سوا کوئی معبود نہیں۔ میں اسی پر بھروسہ کرتا ہوں اور وہ عظیم عرش کا رب ہے۔",
+        targetCount: 7
+      },
+      {
+        id: "m_13", category: "MORNING", title: "عفو و عافیت کی دعا",
+        arabicText: "اَللّٰهُمَّ اِنِّیْ اَسْاَلُكَ الْعَفْوَ وَ الْعَافِیَةَ فِی الدُّنْيَا وَ الْاٰخِرَةِ. اَللّٰهُمَّ اِنِّیْ اَسْاَلُكَ الْعَفْوَ وَ الْعَافِیَةَ فِیْ دِيْنِیْ وَ دُنْيَایَ وَ اَهْلِیْ وَ مَالِیْ. اَللّٰهُمَّ اسْتُرْ عَوْرَاتِیْ، وَ اٰمِنْ رَوْعَاتِیْ، وَ احْفَظْنِیْ مِنْ بَيْنِ يَدَیَّ وَ مِنْ خَلْفِیْ، وَ عَنْ يَّمِيْنِیْ وَ عَنْ شِمَالِیْ وَ مِنْ فَوْقِیْ، وَ اَعُوْذُ بِعَظَمَتِكَ اَنْ اُغْتَالَ مِنْ تَحْتِیْ.",
+        translation: "اے اللہ! میں دنیا و آخرت میں معافی اور عافیت مانگتا ہوں۔ میرے دین، دنیا، اہل اور مال میں عافیت عطا فرما اور ہر طرف سے میری حفاظت فرما۔",
+        targetCount: 1
+      },
+      {
+        id: "m_14", category: "MORNING", title: "عالم الغیب کی دعا",
+        arabicText: "اَللّٰهُمَّ عَالِـمَ الغَـيْبِ وَ الشَّـهَادَةِ، فَاطِـرَ السَّمَاوَاتِ وَ الْاَرْضِ، رَبَّ كُلِّ شَـیْءٍ وَ مَلِیْكَهٗ، اَشْهَـدُ اَنْ لَّا اِلٰـهَ اِلَّا اَنْتَ، اَعُـوْذُ بِكَ مِنْ شَــرِّ نَفْسـِیْ، وَ مِنْ شَـرِّ الشَّيْـطَانِ وَ شِـرْكِهٖ، وَ اَنْ اَقْتَـرِفَ عَلٰـى نَفْسِـیْ سُوْءًا اَوْ اَجُـرَّهٗ اِلـٰى مُسْـلِمٍ.",
+        translation: "اے غیب و ظاہر کے جاننے والے، آسمانوں اور زمین کے پیدا کرنے والے! میں اپنے نفس اور شیطان کے شر سے تیری پناہ مانگتا ہوں۔",
+        targetCount: 1
+      },
+      {
+        id: "m_15", category: "MORNING", title: "اللہ کے نام کی حفاظت",
+        arabicText: "بِسْمِ اللّٰهِ الَّذِیْ لَا يَضُرُّ مَعَ اسْمِهٖ شَیْءٌ فِی الْاَرْضِ وَ لَا فِی السَّمَآءِ، وَ هُوَ السَّمِيْعُ الْعَلِیْمُ.",
+        translation: "اللہ کے نام کے ساتھ، جس کے نام کے ہوتے ہوئے زمین و آسمان میں کوئی چیز نقصان نہیں پہنچا سکتی، اور وہ خوب سننے والا، خوب جاننے والا ہے۔",
+        targetCount: 3
+      },
+      {
+        id: "m_16", category: "MORNING", title: "رضیت باللہ",
+        arabicText: "رَضِيْتُ بِاللّٰهِ رَبًّا، وَّ بِالْاِسْلَامِ دِيْنًا، وَّ بِمُحَمَّدٍ صَلَّی اللّٰهُ عَلَيْهِ وَ سَلَّمَ نَبِيًّا.",
+        translation: "میں اللہ کو رب مان کر، اسلام کو دین مان کر اور محمد ﷺ کو نبی مان کر راضی ہوں۔",
+        targetCount: 3
+      },
+      {
+        id: "m_17", category: "MORNING", title: "یا حی یا قیوم",
+        arabicText: "يَا حَیُّ يَا قَيُّوْمُ بِرَحْمَتِكَ اَسْتَغِيْثُ، اَصْلِحْ لِیْ شَاْنِیْ كُلَّهٗ، وَ لَا تَكِلْنِیْ اِلٰى نَفْسِیْ طَرْفَةَ عَيْنٍ.",
+        translation: "اے زندہ و قائم رہنے والے! میں تیری رحمت سے مدد مانگتا ہوں۔ میرے تمام معاملات درست فرما اور مجھے ایک لمحہ بھی میرے نفس کے حوالے نہ کر۔",
+        targetCount: 1
+      },
+      {
+        id: "m_18", category: "MORNING", title: "آج کے دن کی بھلائی",
+        arabicText: "اَصْبَـحْـنا وَ اَصْبَـحَ المُـلْكُ لِلّٰهِ رَبِّ العَـالَمِـيْنَ. اَللّٰهُـمَّ اِنِّیْ اَسْـاَلُـكَ خَـيْرَ هٰذَا الْـيَوْمِ، فَـتْحَهٗ، وَ نَصْـرَهٗ، وَ نُوْرَهٗ وَ بَـرَكَتَـهٗ وَ هُـدَاهٗ، وَ اَعُـوْذُ بِـكَ مِـنْ شَـرِّ مَا فِـيْهِ وَ شَـرِّ مَا بَعْـدَهٗ.",
+        translation: "ہم نے صبح کی اور تمام بادشاہی اللہ، رب العالمین کی ہے۔ اے اللہ! میں آج کے دن کی فتح، مدد، نور، برکت اور ہدایت مانگتا ہوں۔",
+        targetCount: 1
+      },
+      {
+        id: "m_19", category: "MORNING", title: "فطرت اسلام کی دعا",
+        arabicText: "اَصْبَحْنَا عَلٰى فِطْرَةِ الْاِسْلَامِ وَ كَلِمَةِ الْاِخْلَاصِ، وَ عَلٰى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّی اللّٰهُ عَلَيْهِ وَ سَلَّمَ، وَ عَلٰى مِلَّةِ اَبِيْنَا اِبْرَاهِيْمَ حَنِيْفًا مُّسْلِمًا، وَ مَا كَانَ مِنَ الْمُشْرِكِيْنَ.",
+        translation: "ہم نے اسلام کی فطرت، اخلاص کے کلمے، اپنے نبی محمد ﷺ کے دین اور اپنے باپ ابراہیم علیہ السلام کی ملت پر صبح کی۔",
+        targetCount: 1
+      },
+      {
+        id: "m_20", category: "MORNING", title: "سبحان اللہ وبحمدہ",
+        arabicText: "سُبْحَانَ اللّٰهِ وَ بِحَمْدِهٖ، عَدَدَ خَلْقِهٖ، وَ رِضَا نَفْسِهٖ وَ زِنَةَ عَرْشِهٖ وَ مِدَادَ كَلِمَاتِهٖ.",
+        translation: "اللہ پاک ہے اور اسی کے لیے تعریف ہے، اس کی مخلوق کی تعداد، اس کی رضا، اس کے عرش کے وزن اور اس کے کلمات کی سیاہی کے برابر۔",
+        targetCount: 3
+      },
+      {
+        id: "m_21", category: "MORNING", title: "نفع بخش علم کی دعا",
+        arabicText: "اَللّٰهُمَّ اِنِّیْ اَسْاَلُكَ عِلْمًا نَّافِعًا، وَّ رِزْقًا وَّاسِعًا، وَّ عَمَلًا مُّتَقَبَّلًا.",
+        translation: "اے اللہ! میں تجھ سے نفع بخش علم، کشادہ رزق اور قبول ہونے والا عمل مانگتا ہوں۔",
+        targetCount: 1
+      },
+      {
+        id: "m_22", category: "MORNING", title: "کلمات اللہ کی پناہ",
+        arabicText: "اَعُوْذُ بِكَلِمَاتِ اللّٰهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
+        translation: "میں اللہ کے کامل کلمات کے ذریعے اس کی تمام پیدا کی ہوئی چیزوں کے شر سے پناہ مانگتا ہوں۔",
+        targetCount: 3
+      },
+      {
+        id: "m_23", category: "MORNING", title: "لا الٰہ الا اللہ وحدہ",
+        arabicText: "لَا اِلٰهَ اِلَّا اللّٰهُ وَ حْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ الْمُلْكُ وَ لَهُ الْحَمْدُ، بِيَدِهِ الْخَيْرُ يُحْيِیْ وَ يُمِيْتُ، وَ هُوَ عَلٰى كُلِّ شَیْءٍ قَدِيْرٌ.",
+        translation: "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ اسی کی بادشاہی ہے اور اسی کے لیے تعریف ہے۔ بھلائی اسی کے ہاتھ میں ہے اور وہ ہر چیز پر قادر ہے۔",
+        targetCount: 10
+      },
+      {
+        id: "m_24", category: "MORNING", title: "درود",
+        arabicText: "اَللّٰهُمَّ صَلِّ وَ سَلِّمْ وَبَارِكْ عَلٰى نَبِيِّنَا مُحَمَّدٍ.",
+        translation: "اے اللہ! ہمارے نبی محمد ﷺ پر رحمت، سلامتی اور برکت نازل فرما۔",
+        targetCount: 10
+      },
+      {
+        id: "m_25", category: "MORNING", title: "سبحان اللہ وبحمدہ",
+        arabicText: "سُبْحَانَ اللّٰهِ وَ بِحَمْدِهٖ.",
+        translation: "اللہ پاک ہے اور تمام تعریفیں اسی کے لیے ہیں۔",
+        targetCount: 100
+      },
+      {
+        id: "m_26", category: "MORNING", title: "استغفار",
+        arabicText: "اَسْتَغْفِرُ اللّٰهَ وَ اَتُوْبُ اِلَيْهِ.",
+        translation: "میں اللہ سے مغفرت مانگتا ہوں اور اسی کی طرف توبہ کرتا ہوں۔",
+        targetCount: 100
+      },
+
+      // ===================== EVENING AZKAR (28) =====================
+      {
+        id: "e_1", category: "EVENING", title: "آیۃ الکرسی",
+        arabicText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nاَللّٰهُ لَاۤ اِلٰهَ اِلَّا هُوَ الْحَـىُّ الْقَيُّوْمُ، لَا تَاْخُذُهٗ سِنَةٌ وَّ لَا نَوْمٌ، لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ، مَنْ ذَا الَّذِىْ يَشْفَعُ عِنْدَهٗۤ اِلَّا بِاِذْنِهٖ، يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَ مَا خَلْفَهُمْ، وَ لَا يُحِيْطُوْنَ بِشَىْءٍ مِّنْ عِلْمِهٖۤ اِلَّا بِمَا شَآءَ، وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ، وَ لَا يَــئُوْدُهٗ حِفْظُهُمَا، وَ هُوَ الْعَلِىُّ الْعَظِيْمُ.",
+        translation: "اللہ کے سوا کوئی معبود نہیں، وہ زندہ اور سب کو قائم رکھنے والا ہے۔ اسے نہ اونگھ آتی ہے اور نہ نیند۔ جو کچھ آسمانوں اور زمین میں ہے سب اسی کا ہے۔",
+        targetCount: 1
+      },
+      {
+        id: "e_2", category: "EVENING", title: "سورۃ الاخلاص",
+        arabicText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nقُلْ هُوَ اللّٰهُ اَحَدٌ ۞ اَللّٰهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَ لَمْ يُوْلَدْ ۞ وَ لَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ.",
+        translation: "کہہ دیجئے: وہ اللہ ایک ہے۔ اللہ بے نیاز ہے۔ نہ اس کی کوئی اولاد ہے اور نہ وہ کسی کی اولاد ہے، اور کوئی اس کے برابر نہیں۔",
+        targetCount: 3
+      },
+      {
+        id: "e_3", category: "EVENING", title: "سورۃ الفلق",
+        arabicText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nقُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۞ مِنْ شَرِّ مَا خَلَقَ ۞ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ ۞ وَ مِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ ۞ وَ مِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ.",
+        translation: "کہہ دیجئے: میں صبح کے رب کی پناہ مانگتا ہوں، اس کی پیدا کی ہوئی چیزوں کے شر سے، اور اندھیرے کے شر سے، اور حسد کرنے والے کے شر سے۔",
+        targetCount: 3
+      },
+      {
+        id: "e_4", category: "EVENING", title: "سورۃ الناس",
+        arabicText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nقُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ اِلٰهِ النَّاسِ ۞ مِنْ شَرِّ الْوَسْوَاسِ الْخَـنَّاسِ ۞ الَّذِىْ يُوَسْوِسُ فِىْ صُدُوْرِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَ النَّاسِ.",
+        translation: "کہہ دیجئے: میں لوگوں کے رب، لوگوں کے بادشاہ اور لوگوں کے معبود کی پناہ مانگتا ہوں، وسوسہ ڈالنے والے کے شر سے۔",
+        targetCount: 3
+      },
+      {
+        id: "e_5", category: "EVENING", title: "شام کی دعا",
+        arabicText: "اَمْسَيْنَا وَ اَمْسَی الْمُلْكُ لِلّٰهِ وَ الْحَمْدُ لِلّٰهِ، وَ لَا اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ المُلْكُ وَ لَهُ الْحَمْدُ وَ هُوَ عَلٰى كُلِّ شَیْءٍ قَدِيْرٌ، اَسْاَلُكَ خَيْرَ مَا فِیْ هٰذِهِ اللَّیْلَةِ وَ خَيْرَ مَا بَعْدَهَا، وَ اَعُوْذُ بِكَ مِنْ شَرِّ مَا فِیْ هٰذِهِ اللَّیْلَةِ وَ شَرِّ مَا بَعْدَهَا، وَ اَعُوْذُ بِكَ مِنَ الكَسَلِ وَ سُوْءِ الكِبَرِ، وَ اَعُوْذُ بِكَ مِنْ عَذَابِ النَّارِ وَ عَذَابِ القَبْرِ.",
+        translation: "ہم نے شام کی اور تمام بادشاہی اللہ کی ہے۔ اے اللہ! میں اس رات اور اس کے بعد کی بھلائی مانگتا ہوں اور اس کے شر سے تیری پناہ مانگتا ہوں۔",
+        targetCount: 1
+      },
+      {
+        id: "e_6", category: "EVENING", title: "اللّٰہم بک امسینا",
+        arabicText: "اَللّٰهُمَّ بِكَ اَمْسَيْنَا وَ بِكَ اَصْبَحْنَا، وَ بِكَ نَحْيَا وَ بِكَ نَمُوْتُ وَ اِلَيْكَ الْمَصِيْرُ.",
+        translation: "اے اللہ! تیری مدد سے ہم نے شام کی، تیری مدد سے صبح کرتے ہیں، تیرے حکم سے جیتے اور مرتے ہیں اور تیری ہی طرف لوٹنا ہے۔",
+        targetCount: 1
+      },
+      {
+        id: "e_7", category: "EVENING", title: "سید الاستغفار",
+        arabicText: "اَللّٰهُمَّ اَنْتَ رَبِّیْ، لَا اِلٰهَ اِلَّا اَنْتَ، خَلَقْتَنِیْ وَ اَنَا عَبْدُكَ، وَ اَنَا عَلٰی عَهْدِكَ وَ وَعْدِكَ مَا اسْتَطَعْتُ، اَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، اَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَیَّ، وَ اَبُوْءُ لَكَ بِذَنْبِیْ فَاغْفِرْ لِیْ، فَاِنَّهٗ لَا يَغْفِرُ الذُّنُوْبَ اِلَّا اَنْتَ.",
+        translation: "اے اللہ! تو میرا رب ہے، تیرے سوا کوئی معبود نہیں۔ تو نے مجھے پیدا کیا اور میں تیرا بندہ ہوں۔ میں اپنے گناہ کا اقرار کرتا ہوں، پس مجھے بخش دے۔",
+        targetCount: 1
+      },
+      {
+        id: "e_8", category: "EVENING", title: "شام کی گواہی",
+        arabicText: "اَللّٰهُمَّ اِنِّیْ اَمْسَیْتُ اُشْهِدُكَ وَ اُشْهِدُ حَمَلَةَ عَرْشِكَ، وَ مَلَائِكَتَكَ وَ جَمِيعَ خَلْقِكَ، اَنَّكَ اَنْتَ اللّٰهُ لَا اِلٰهَ اِلَّا اَنْتَ وَحْدَكَ لَا شَرِيْكَ لَكَ، وَ اَنَّ مُحَمَّدًا عَبْدُكَ وَ رَسُولُكَ.",
+        translation: "اے اللہ! میں تجھے، تیرے عرش اٹھانے والے فرشتوں کو اور تمام مخلوق کو گواہ بناتا ہوں کہ تو ہی اللہ ہے، تیرا کوئی شریک نہیں، اور محمد ﷺ تیرے بندے اور رسول ہیں۔",
+        targetCount: 4
+      },
+      {
+        id: "e_9", category: "EVENING", title: "شام کی نعمت کی دعا",
+        arabicText: "اَللّٰهُمَّ مَا اَمْسٰی بِیْ مِنْ نِّعْمَةٍ اَوْ بِاَحَدٍ مِّنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ، لَا شَرِيْكَ لَكَ، فَلَكَ الْحَمْدُ وَ لَكَ الشُّكْرُ.",
+        translation: "اے اللہ! جو بھی نعمت اس شام مجھے یا تیری مخلوق میں سے کسی کو حاصل ہے، وہ صرف تیری طرف سے ہے۔ تمام تعریف اور شکر تیرے لیے ہے۔",
+        targetCount: 1
+      },
+      {
+        id: "e_10", category: "EVENING", title: "جسمانی عافیت",
+        arabicText: "اَللّٰهُمَّ عَافِنِیْ فِیْ بَدَنِیْ، اَللّٰهُمَّ عَافِنِیْ فِیْ سَمْعِیْ، اَللّٰهُمَّ عَافِنِیْ فِیْ بَصَرِیْ، لَا اِلٰهَ اِلَّا اَنْتَ.",
+        translation: "اے اللہ! میرے جسم، میری سماعت اور میری بصارت میں عافیت عطا فرما۔",
+        targetCount: 3
+      },
+      {
+        id: "e_11", category: "EVENING", title: "کفر اور قبر کے عذاب سے پناہ",
+        arabicText: "اَللّٰهُمَّ اِ نِّیْ اَعُوْذُ بِكَ مِنَ الْكُفْرِ وَ الْفَقْرِ، وَ اَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا اِلٰهَ اِلَّا اَنْتَ.",
+        translation: "اے اللہ! میں کفر، فقر اور عذاب قبر سے تیری پناہ مانگتا ہوں۔",
+        targetCount: 3
+      },
+      {
+        id: "e_12", category: "EVENING", title: "بیماریوں سے پناہ",
+        arabicText: "اَللّٰهُمَّ اِنِّیْ اَعُوْذُ بِكَ مِنَ الْبَرَصِ، وَ الْجُنُوْنِ، وَ الْجُذَامِ، وَ مِنْ سَيِّئِ الْاَسْقَامِ.",
+        translation: "اے اللہ! میں برص، جنون، جذام اور بری بیماریوں سے تیری پناہ مانگتا ہوں۔",
+        targetCount: 1
+      },
+      {
+        id: "e_13", category: "EVENING", title: "حسبی اللہ",
+        arabicText: "حَسْبِیَ اللّٰهُ لَا اِلٰهَ اِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَ هُوَ رَبُّ الْعَرْشِ الْعَظِيْمِ.",
+        translation: "میرے لیے اللہ کافی ہے، اس کے سوا کوئی معبود نہیں۔ میں اسی پر بھروسہ کرتا ہوں اور وہ عظیم عرش کا رب ہے۔",
+        targetCount: 7
+      },
+      {
+        id: "e_14", category: "EVENING", title: "عفو و عافیت",
+        arabicText: "اَللّٰهُمَّ اِنِّیْ اَسْاَلُكَ الْعَفْوَ وَ الْعَافِیَةَ فِی الدُّنْيَا وَ الْاٰخِرَةِ. اَللّٰهُمَّ اِنِّیْ اَسْاَلُكَ الْعَفْوَ وَ الْعَافِیَةَ فِیْ دِيْنِیْ وَ دُنْيَایَ وَ اَهْلِیْ وَ مَالِیْ. اَللّٰهُمَّ اسْتُرْ عَوْرَاتِیْ، وَ اٰمِنْ رَوْعَاتِیْ، وَ احْفَظْنِیْ مِنْ بَيْنِ يَدَیَّ وَ مِنْ خَلْفِیْ، وَ عَنْ يَّمِيْنِیْ وَ عَنْ شِمَالِیْ وَ مِنْ فَوْقِیْ، وَ اَعُوْذُ بِعَظَمَتِكَ اَنْ اُغْتَالَ مِنْ تَحْتِیْ.",
+        translation: "اے اللہ! میں دنیا و آخرت، اپنے دین، دنیا، اہل اور مال میں معافی اور عافیت مانگتا ہوں اور ہر طرف سے حفاظت چاہتا ہوں۔",
+        targetCount: 1
+      },
+      {
+        id: "e_15", category: "EVENING", title: "عالم الغیب کی دعا",
+        arabicText: "اَللّٰهُمَّ عَالِـمَ الغَـيْبِ وَ الشَّـهَادَةِ، فَاطِـرَ السَّمَاوَاتِ وَ الْاَرْضِ، رَبَّ كُلِّ شَـیْءٍ وَ مَلِیْكَهٗ، اَشْهَـدُ اَنْ لَّا اِلٰـهَ اِلَّا اَنْتَ، اَعُـوْذُ بِكَ مِنْ شَــرِّ نَفْسـِیْ، وَ مِنْ شَـرِّ الشَّيْـطَانِ وَ شِـرْكِهٖ، وَ اَنْ اَقْتَـرِفَ عَلٰـى نَفْسِـیْ سُوْءًا اَوْ اَجُـرَّهٗ اِلـٰى مُسْـلِمٍ.",
+        translation: "اے غیب و ظاہر کے جاننے والے! میں اپنے نفس اور شیطان کے شر سے تیری پناہ مانگتا ہوں۔",
+        targetCount: 1
+      },
+      {
+        id: "e_16", category: "EVENING", title: "اللہ کے نام کی حفاظت",
+        arabicText: "بِسْمِ اللّٰهِ الَّذِیْ لَا يَضُرُّ مَعَ اسْمِهٖ شَیْءٌ فِی الْاَرْضِ وَ لَا فِی السَّمَآءِ، وَ هُوَ السَّمِيْعُ الْعَلِیْمُ.",
+        translation: "اللہ کے نام کے ساتھ، جس کے نام کے ہوتے ہوئے زمین و آسمان میں کوئی چیز نقصان نہیں پہنچا سکتی، اور وہ خوب سننے والا، خوب جاننے والا ہے۔",
+        targetCount: 3
+      },
+      {
+        id: "e_17", category: "EVENING", title: "رضیت باللہ",
+        arabicText: "رَضِيْتُ بِاللّٰهِ رَبًّا، وَّ بِالْاِسْلَامِ دِيْنًا، وَّ بِمُحَمَّدٍ صَلَّی اللّٰهُ عَلَيْهِ وَ سَلَّمَ نَبِيًّا.",
+        translation: "میں اللہ کو رب، اسلام کو دین اور محمد ﷺ کو نبی مان کر راضی ہوں۔",
+        targetCount: 3
+      },
+      {
+        id: "e_18", category: "EVENING", title: "یا حی یا قیوم",
+        arabicText: "يَا حَیُّ يَا قَيُّوْمُ بِرَحْمَتِكَ اَسْتَغِيْثُ، اَصْلِحْ لِیْ شَاْنِیْ كُلَّهٗ، وَ لَا تَكِلْنِیْ اِلٰى نَفْسِیْ طَرْفَةَ عَيْنٍ.",
+        translation: "اے زندہ و قائم رہنے والے! میں تیری رحمت سے مدد مانگتا ہوں۔ میرے تمام معاملات درست فرما اور مجھے ایک لمحہ بھی میرے نفس کے حوالے نہ کر۔",
+        targetCount: 1
+      },
+      {
+        id: "e_19", category: "EVENING", title: "اس رات کی بھلائی",
+        arabicText: "اَمْسَيْنَا وَ اَمْسَی الْمُلْكُ لِلّٰهِ رَبِّ العَـالَمِـيْنَ. اَللّٰهُـمَّ اِنِّیْ اَسْـاَلُـكَ خَـيْرَ هٰذِهِ اللَّیْلَةِ، فَـتْحَهَا، وَ نَصْـرَهَا، وَ نُوْرَهَا وَ بَـرَكَتَـهَا وَ هُـدَاهَا، وَ اَعُـوْذُ بِـكَ مِـنْ شَـرِّ مَا فِـيْهَا وَ شَـرِّ مَا بَعْـدَهَا.",
+        translation: "ہم نے شام کی اور تمام بادشاہی اللہ رب العالمین کی ہے۔ اے اللہ! میں اس رات کی فتح، مدد، نور، برکت اور ہدایت مانگتا ہوں۔",
+        targetCount: 1
+      },
+      {
+        id: "e_20", category: "EVENING", title: "فطرت اسلام",
+        arabicText: "اَمْسَیْنَا عَلٰى فِطْرَةِ الْاِسْلَامِ وَ كَلِمَةِ الْاِخْلَاصِ، وَ عَلٰى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّی اللّٰهُ عَلَيْهِ وَ سَلَّمَ، وَ عَلٰى مِلَّةِ اَبِيْنَا اِبْرَاهِيْمَ حَنِيْفًا مُّسْلِمًا، وَ مَا كَانَ مِنَ الْمُشْرِكِيْنَ.",
+        translation: "ہم نے اسلام کی فطرت، اخلاص کے کلمے، اپنے نبی محمد ﷺ کے دین اور ابراہیم علیہ السلام کی ملت پر شام کی۔",
+        targetCount: 1
+      },
+      {
+        id: "e_21", category: "EVENING", title: "توحید اور حفاظت کی دعا",
+        arabicText: "اَللّٰهُمَّ اَنْتَ رَبِّیْ، لَا اِلٰهَ اِلَّا اَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَ اَنْتَ رَبُّ الْعَرْشِ الْكَرِيْمِ، مَا شَآءَ اللّٰهُ كَانَ، وَ مَا لَمْ يَشَاْ لَمْ يَكُنْ، لَا حَوْلَ وَ لَا قُوَّةَ اِلَّا بِاللّٰهِ الْعَلِیِّ الْعَظِيْمِ، اَعْلَمُ اَنَّ اللّٰهَ عَلٰى كُلِّ شَیْءٍ قَدِيْرٌ، وَ اَنَّ اللّٰهَ قَدْ اَحَاطَ بِكُلِّ شَیْءٍ عِلْمًا. اَللّٰهُمَّ اِنِّیْ اَعُوْذُ بِكَ مِنْ شَرِّ نَفْسِیْ، وَ مِنْ شَرِّ كُلِّ دَابَّةٍ اَنْتَ اٰخِذٌ بِنَاصِيَتِهَا، اِنَّ رَبِّیْ عَلٰى صِرَاطٍ مُّسْتَقِيْمٍ.",
+        translation: "اے اللہ! تو میرا رب ہے، تیرے سوا کوئی معبود نہیں۔ میں تجھ پر بھروسہ کرتا ہوں۔ میں اپنے نفس اور ہر مخلوق کے شر سے تیری پناہ مانگتا ہوں۔",
+        targetCount: 1
+      },
+      {
+        id: "e_22", category: "EVENING", title: "سبحان اللہ وبحمدہ",
+        arabicText: "سُبْحَانَ اللّٰهِ وَ بِحَمْدِهٖ، عَدَدَ خَلْقِهٖ، وَ رِضَا نَفْسِهٖ وَ زِنَةَ عَرْشِهٖ وَ مِدَادَ كَلِمَاتِهٖ.",
+        translation: "اللہ پاک ہے اور اسی کے لیے تعریف ہے، اس کی مخلوق کی تعداد، اس کی رضا، اس کے عرش کے وزن اور اس کے کلمات کی سیاہی کے برابر۔",
+        targetCount: 3
+      },
+      {
+        id: "e_23", category: "EVENING", title: "نفع بخش علم کی دعا",
+        arabicText: "اَللّٰهُمَّ اِنِّیْ اَسْاَلُكَ عِلْمًا نَّافِعًا، وَّ رِزْقًا وَّاسِعًا، وَّ عَمَلًا مُّتَقَبَّلًا.",
+        translation: "اے اللہ! میں تجھ سے نفع بخش علم، کشادہ رزق اور قبول ہونے والا عمل مانگتا ہوں۔",
+        targetCount: 1
+      },
+      {
+        id: "e_24", category: "EVENING", title: "کلمات اللہ کی پناہ",
+        arabicText: "اَعُوْذُ بِكَلِمَاتِ اللّٰهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
+        translation: "میں اللہ کے کامل کلمات کے ذریعے اس کی تمام پیدا کی ہوئی چیزوں کے شر سے پناہ مانگتا ہوں۔",
+        targetCount: 3
+      },
+      {
+        id: "e_25", category: "EVENING", title: "لا الٰہ الا اللہ وحدہ",
+        arabicText: "لَا اِلٰهَ اِلَّا اللّٰهُ وَ حْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ الْمُلْكُ وَ لَهُ الْحَمْدُ، بِيَدِهِ الْخَيْرُ يُحْيِیْ وَ يُمِيْتُ، وَ هُوَ عَلٰى كُلِّ شَیْءٍ قَدِيْرٌ.",
+        translation: "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ اسی کی بادشاہی ہے اور اسی کے لیے تعریف ہے۔",
+        targetCount: 10
+      },
+      {
+        id: "e_26", category: "EVENING", title: "درود",
+        arabicText: "اَللّٰهُمَّ صَلِّ وَ سَلِّمْ وَبَارِكْ عَلٰى نَبِيِّنَا مُحَمَّدٍ.",
+        translation: "اے اللہ! ہمارے نبی محمد ﷺ پر رحمت، سلامتی اور برکت نازل فرما۔",
+        targetCount: 10
+      },
+      {
+        id: "e_27", category: "EVENING", title: "سبحان اللہ وبحمدہ",
+        arabicText: "سُبْحَانَ اللّٰهِ وَبِحَمْدِهٖ.",
+        translation: "اللہ پاک ہے اور تمام تعریفیں اسی کے لیے ہیں۔",
+        targetCount: 100
+      },
+      {
+        id: "e_28", category: "EVENING", title: "استغفار",
+        arabicText: "اَسْتَغْفِرُ اللّٰهَ وَ اَتُوْبُ اِلَيْهِ.",
+        translation: "میں اللہ سے مغفرت مانگتا ہوں اور اسی کی طرف توبہ کرتا ہوں۔",
+        targetCount: 100
+      },
+
+      // ===================== AFTER SALAH AZKAR (4) =====================
+      {
+        id: "p_1", category: "AFTER_PRAYER", title: "",
+        arabicText: "أَسْتَغْفِرُ اللَّهَ ، أَسْتَغْفِرُ اللَّهَ ، أَسْتَغْفِرُ اللَّهَ",
+        transliteration: "Astaghfirullah, Astaghfirullah, Astaghfirullah.",
+        translation: "I ask Allah for forgiveness (3 times).",
+        targetCount: 3, reference: "Sahih Muslim", virtue: "Recited immediately after salam"
+      },
+      {
+        id: "p_2", category: "AFTER_PRAYER", title: "",
+        arabicText: "اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالإِكْرَامِ",
+        transliteration: "Allahumma Antas-Salamu wa minkas-salam, tabarakta ya Dhal-Jalali wal-Ikram.",
+        translation: "O Allah, You are Peace and from You comes peace. Blessed are You, O Owner of majesty and honor.",
+        targetCount: 1, reference: "Sahih Muslim", virtue: "Sunnah after every fardh prayer"
+      },
+      {
+        id: "p_3", category: "AFTER_PRAYER", title: "",
+        arabicText: "سُبْحَانَ اللَّهِ (٣٣) ، اَلْحَمْدُ لِلَّهِ (٣٣) ، اَللَّهُ أَكْبَرُ (٣٣)",
+        transliteration: "Subhanallah (33x), Alhamdulillah (33x), Allahu Akbar (33x).",
+        translation: "Glory be to Allah, Praise be to Allah, Allah is the Greatest.",
+        targetCount: 33, reference: "Sahih al-Bukhari & Muslim", virtue: "Erases sins even if they were like the foam of the sea."
+      },
+      {
+        id: "p_4", category: "AFTER_PRAYER", title: "",
+        arabicText: "لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+        transliteration: "La ilaha illallahu wahdahu la shareeka lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadeer.",
+        translation: "None has the right to be worshipped except Allah alone, without partner. His is the sovereignty and His is the praise, and He can do all things.",
+        targetCount: 1, reference: "Sahih Muslim", virtue: "Completes the 100 count after 33x tasbeeh."
+      },
+
+      // ===================== NIGHT & SLEEP AZKAR (16) =====================
+      {
+        id: "s_1", category: "SLEEP", title: "",
+        arabicText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nقُلْ هُوَ اللّٰهُ اَحَدٌ ۞ اَللّٰهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَ لَمْ يُوْلَدْ ۞ وَ لَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ.",
+        transliteration: "Bismillahir-Rahmanir-Rahim. Qul huwallahu ahad. Allahus-Samad. Lam yalid wa lam yulad. Wa lam yakun lahu kufuwan ahad.",
+        translation: "In the Name of Allah, the Most Compassionate, the Most Merciful. Say: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor is born, and there is none comparable to Him.",
+        targetCount: 3, reference: "Sahih al-Bukhari", virtue: "Protection before sleep"
+      },
+      {
+        id: "s_2", category: "SLEEP", title: "",
+        arabicText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nقُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۞ مِنْ شَرِّ مَا خَلَقَ ۞ وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ ۞ وَ مِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ ۞ وَ مِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ.",
+        transliteration: "Bismillahir-Rahmanir-Rahim. Qul a'udhu bi rabbil-falaq. Min sharri ma khalaq. Wa min sharri ghasiqin idha waqab. Wa min sharrin-naffathati fil-'uqad. Wa min sharri hasidin idha hasad.",
+        translation: "Say: I seek refuge in the Lord of daybreak, from the evil of what He has created, from the evil of darkness when it settles, from the evil of those who blow upon knots, and from the evil of an envier when he envies.",
+        targetCount: 3, reference: "Sahih al-Bukhari", virtue: "Protection before sleep"
+      },
+      {
+        id: "s_3", category: "SLEEP", title: "",
+        arabicText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nقُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ اِلٰهِ النَّاسِ ۞ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِیْ يُوَسْوِسُ فِیْ صُدُوْرِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَ النَّاسِ.",
+        transliteration: "Bismillahir-Rahmanir-Rahim. Qul a'udhu bi rabbin-nas. Malikin-nas. Ilahin-nas. Min sharril-waswasil-khannas. Alladhi yuwaswisu fi sudurin-nas. Minal-jinnati wan-nas.",
+        translation: "Say: I seek refuge in the Lord of mankind, the King of mankind, the God of mankind, from the evil of the whisperer who withdraws, who whispers into the hearts of mankind, from among jinn and mankind.",
+        targetCount: 3, reference: "Sahih al-Bukhari", virtue: "Protection before sleep"
+      },
+      {
+        id: "s_4", category: "SLEEP", title: "",
+        arabicText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nاَللّٰهُ لَاۤ اِلٰهَ اِلَّا هُوَ الْحَـىُّ الْقَيُّوْمُ، لَا تَاْخُذُهٗ سِنَةٌ وَّ لَا نَوْمٌ، لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ، مَنْ ذَا الَّذِىْ يَشْفَعُ عِنْدَهٗۤ اِلَّا بِاِذْنِهٖ، يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَ مَا خَلْفَهُمْ، وَ لَا يُحِيْطُوْنَ بِشَىْءٍ مِّنْ عِلْمِهٖۤ اِلَّا بِمَا شَآءَ، وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ، وَ لَا يَــئُوْدُهٗ حِفْظُهُمَا، وَ هُوَ الْعَلِىُّ الْعَظِيْمُ.",
+        transliteration: "Allahu la ilaha illa huwa al-Hayyul-Qayyum. La ta'khudhuhu sinatun wa la nawm...",
+        translation: "Allah—there is no god except Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and whatever is on earth.",
+        targetCount: 1, reference: "Sahih al-Bukhari", virtue: "Allah appoints a guardian and Shaytan cannot approach until morning"
+      },
+      {
+        id: "s_5", category: "SLEEP", title: "",
+        arabicText: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nاٰمَنَ الرَّسُوْلُ بِمَاۤ اُنْزِلَ اِلَیْہِ مِنْ رَّبِّہٖ وَ الْمُؤْمِنُوْنَ، کُلٌّ اٰمَنَ بِاللّٰہِ وَ مَلٰٓئِکَتِہٖ وَ کُتُبِہٖ وَ رُسُلِہٖ، لَا نُفَرِّقُ بَیْنَ اَحَدٍ مِّنْ رُّسُلِہٖ، وَ قَالُوْا سَمِعْنَا وَ اَطَعْنَا، غُفْرَانَکَ رَبَّنَا وَ اِلَیْکَ الْمَصِیْرُ ۞ لَا یُکَلِّفُ اللّٰہُ نَفْسًا اِلَّا وُسْعَہَا، لَہَا مَا کَسَبَتْ وَ عَلَیْہَا مَا اکْتَسَبَتْ، رَبَّنَا لَا تُؤَاخِذْنَاۤ اِنْ نَّسِیْنَاۤ اَوْ اَخْطَاْنَا، رَبَّنَا وَ لَا تَحْمِلْ عَلَیْنَاۤ اِصْرًا کَمَا حَمَلْتَہٗ عَلَی الَّذِیْنَ مِنْ قَبْلِنَا، رَبَّنَا وَ لَا تُحَمِّلْنَا مَا لَا طَاقَۃَ لَنَا بِہٖ، وَ اعْفُ عَنَّا وَ اغْفِرْ لَنَا وَ ارْحَمْنَا اَنْتَ مَوْلٰىنَا فَانْصُرْنَا عَلَی الْقَوْمِ الْکٰفِرِیْنَ.",
+        transliteration: "Aamanar-Rasulu bima unzila ilayhi min rabbihi wal-mu'minun...",
+        translation: "The Messenger believes in what has been revealed to him from his Lord, and so do the believers... Allah does not burden a soul beyond its capacity...",
+        targetCount: 1, reference: "Sahih al-Bukhari", virtue: "The last two verses of Surah Al-Baqarah are sufficient for the night"
+      },
+      {
+        id: "s_6", category: "SLEEP", title: "",
+        arabicText: "اَللّٰهُمَّ خَلَقْتَ نَفْسِیْ وَ اَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَ مَحْیَاهَا، اِنْ اَحْیَیْتَهَا فَاحْفَظْهَا، وَ اِنْ اَمَتَّهَا فَاغْفِرْ لَهَا. اَللّٰهُمَّ اِنِّیْ اَسْاَلُكَ الْعَافِیَةَ.",
+        transliteration: "Allahumma khalaqta nafsi wa anta tawaffaha, laka mamatuha wa mahyaha...",
+        translation: "O Allah, You created my soul and You will take it. Its death and life belong to You. If You keep it alive, protect it, and if You cause it to die, forgive it. O Allah, I ask You for well-being.",
+        targetCount: 1, reference: "Sahih Muslim", virtue: "Supplication for protection and well-being"
+      },
+      {
+        id: "s_7", category: "SLEEP", title: "",
+        arabicText: "اَللّٰهُمَّ قِنِیْ عَذَابَكَ یَوْمَ تَبْعَثُ عِبَادَكَ.",
+        transliteration: "Allahumma qini 'adhabaka yawma tab'athu 'ibadak.",
+        translation: "O Allah, protect me from Your punishment on the Day You resurrect Your servants.",
+        targetCount: 3, reference: "Sunan Abi Dawud", virtue: "Protection from the punishment of the Hereafter"
+      },
+      {
+        id: "s_8", category: "SLEEP", title: "",
+        arabicText: "اَللّٰهُمَّ بِاسْمِكَ اَمُوْتُ وَ اَحْیَا.",
+        transliteration: "Allahumma bismika amutu wa ahya.",
+        translation: "O Allah, in Your Name I die and I live.",
+        targetCount: 1, reference: "Sahih al-Bukhari", virtue: "Bedtime remembrance"
+      },
+      {
+        id: "s_9", category: "SLEEP", title: "",
+        arabicText: "اَللّٰهُمَّ رَبَّ السَّمٰوَاتِ وَ رَبَّ الْاَرْضِیْنَ، وَ رَبَّنَا وَ رَبَّ كُلِّ شَیْءٍ، فَالِقَ الْحَبِّ وَ النَّوٰی، وَ مُنْزِلَ التَّوْرَاةِ وَ الْاِنْجِیْلِ وَ القُرْاٰنِ، اَعُوْذُ بِكَ مِنْ شَرِّ كُلِّ ذِیْ شَرٍّ اَنْتَ اٰخِذٌ بِنَاصِیَتِهٖ، اَنْتَ الْاَوَّلُ فَلَیْسَ قَبْلَكَ شَیْءٌ، وَ اَنْتَ الْاٰخِرُ فَلَیْسَ بَعْدَكَ شَیْءٌ، وَ اَنْتَ الظَّاهِرُ فَلَیْسَ فَوْقَكَ شَیْءٌ، وَ اَنْتَ البَاطِنُ فَلَیْسَ دُوْنَكَ شَیْءٌ، اِقْضِ عَنِّی الدَّیْنَ وَ اَغْنِنِیْ مِنَ الفَقْرِ.",
+        transliteration: "Allahumma rabbas-samawati wa rabbal-aradin wa rabbana wa rabba kulli shay'...",
+        translation: "O Allah, Lord of the heavens and the earth and Lord of everything, I seek refuge in You from the evil of every evil being. Settle my debts and enrich me from poverty.",
+        targetCount: 1, reference: "Sahih Muslim", virtue: "Protection and supplication against debt and poverty"
+      },
+      {
+        id: "s_10", category: "SLEEP", title: "",
+        arabicText: "اَلْحَمْدُ لِلّٰهِ الَّذِیْ اَطْعَمَنَا وَ سَقَانَا، وَ كَفَانَا وَ اَوَانَا، فَكَمْ مِّمَّنْ لَا كَافِیَ لَهٗ وَ لَا مُؤْوِیَ.",
+        transliteration: "Alhamdu lillahil-ladhi at'amana wa saqana wa kafana wa awana, fakam mimman la kafiya lahu wa la mu'wiya.",
+        translation: "All praise is for Allah who fed us, gave us drink, sufficed us and gave us shelter. How many are there who have no one to suffice or shelter them.",
+        targetCount: 1, reference: "Sahih Muslim", virtue: "Gratitude before sleep"
+      },
+      {
+        id: "s_11", category: "SLEEP", title: "",
+        arabicText: "اَللّٰهُمَّ عَالِـمَ الغَـيْبِ وَ الشَّـهَادَةِ، فَاطِـرَ السَّمَاوَاتِ وَ الْاَرْضِ، رَبَّ كُلِّ شَـیْءٍ وَ مَلِیْكَهٗ، اَشْهَـدُ اَنْ لَّا اِلٰـهَ اِلَّا اَنْتَ، اَعُـوْذُ بِكَ مِنْ شَــرِّ نَفْسـِیْ، وَ مِنْ شَـرِّ الشَّيْـطَانِ وَ شِـرْكِهٖ، وَ اَنْ اَقْتَـرِفَ عَلٰـى نَفْسِـیْ سُوْءًا اَوْ اَجُـرَّهٗ اِلـٰى مُسْـلِمٍ.",
+        transliteration: "Allahumma 'alimal-ghaybi wash-shahadah, fatiras-samawati wal-ard...",
+        translation: "O Allah, Knower of the unseen and the seen, Creator of the heavens and earth, I seek refuge in You from the evil of myself and the evil of Shaytan.",
+        targetCount: 1, reference: "Sunan Abi Dawud", virtue: "Protection from the evil of the self and Shaytan"
+      },
+      {
+        id: "s_12", category: "SLEEP", title: "",
+        arabicText: "اَللّٰهُمَّ اَسْلَمْتُ نَفْسِیْ اِلَیْكَ، وَ وَجَّهْتُ وَجْهِیْ اِلَیْكَ، وَ فَوَّضْتُ اَمْرِیْ اِلَیْكَ، وَ اَلْجَاْتُ ظَهْرِیْ اِلَیْكَ، رَغْبَةً وَّ رَهْبَةً اِلَیْكَ، لَا مَلْجَاَ وَ لَا مَنْجَاَ مِنْكَ اِلَّا اِلَیْكَ، اٰمَنْتُ بِكِتَابِكَ الَّذِیْ اَنْزَلْتَ، وَ بِنَبِیِّكَ الَّذِیْ اَرْسَلْتَ.",
+        transliteration: "Allahumma aslamtu nafsi ilayk, wa wajjahtu wajhi ilayk, wa fawwadtu amri ilayk...",
+        translation: "O Allah, I submit myself to You, turn my face to You, entrust my affairs to You and seek refuge in You, hoping for and fearing You. I believe in Your Book which You revealed and Your Prophet whom You sent.",
+        targetCount: 1, reference: "Sahih al-Bukhari and Sahih Muslim", virtue: "If a person dies after saying this, they die upon the natural faith"
+      },
+      {
+        id: "s_13", category: "SLEEP", title: "",
+        arabicText: "بِاسْمِكَ رَبِّ وَضَعْتُ جَنْبِیْ وَ بِكَ اَرْفَعُهٗ، اِنْ اَمْسَكْتَ نَفْسِیْ فَارْحَمْهَا، وَ اِنْ اَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهٖ عِبَادَكَ الصَّالِحِیْنَ.",
+        transliteration: "Bismika Rabbi wada'tu janbi wa bika arfa'uh, fa-in amsakta nafsi farhamha, wa in arsaltaha fahfazha bima tahfazu bihi 'ibadakas-salihin.",
+        translation: "In Your Name, my Lord, I lie down, and by You I rise. If You take my soul, have mercy upon it, and if You return it, protect it as You protect Your righteous servants.",
+        targetCount: 1, reference: "Sahih al-Bukhari", virtue: "Bedtime protection"
+      },
+      {
+        id: "s_14", category: "SLEEP", title: "",
+        arabicText: "سُبْحَانَ اللّٰهِ.",
+        transliteration: "Subhan Allah.",
+        translation: "Glory be to Allah.",
+        targetCount: 33, reference: "Sahih al-Bukhari and Sahih Muslim", virtue: "Bedtime remembrance taught to Fatimah رضي الله عنها"
+      },
+      {
+        id: "s_15", category: "SLEEP", title: "",
+        arabicText: "اَلْحَمْدُ لِلّٰهِ.",
+        transliteration: "Alhamdu lillah.",
+        translation: "All praise belongs to Allah.",
+        targetCount: 33, reference: "Sahih al-Bukhari and Sahih Muslim", virtue: "Bedtime remembrance taught to Fatimah رضي الله عنها"
+      },
+      {
+        id: "s_16", category: "SLEEP", title: "",
+        arabicText: "اَللّٰهُ اَكْبَرُ.",
+        transliteration: "Allahu Akbar.",
+        translation: "Allah is the Greatest.",
+        targetCount: 34, reference: "Sahih al-Bukhari and Sahih Muslim", virtue: "Bedtime remembrance taught to Fatimah رضي الله عنها"
+      },
+
+      // ===================== DAILY TASBEEH (3) =====================
+      {
+        id: "t_1", category: "TASBEEH", title: "",
+        arabicText: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+        transliteration: "Subhanallahi wa bihamdihi, Subhanallahil-'Azeem.",
+        translation: "Glory be to Allah and His is the praise, Glory be to Allah the Almighty.",
+        targetCount: 100, reference: "Sahih al-Bukhari", virtue: "Two words beloved to the Most Merciful, light on the tongue, heavy on the scale."
+      },
+      {
+        id: "t_2", category: "TASBEEH", title: "",
+        arabicText: "لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+        transliteration: "La hawla wa la quwwata illa billah.",
+        translation: "There is no power and no strength except with Allah.",
+        targetCount: 100, reference: "Sahih al-Bukhari", virtue: "A treasure from beneath the Throne of Allah."
+      },
+      {
+        id: "t_3", category: "TASBEEH", title: "",
+        arabicText: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
+        transliteration: "Allahumma salli 'ala Muhammadin wa 'ala aali Muhammad.",
+        translation: "O Allah, send blessings upon Muhammad and upon the family of Muhammad.",
+        targetCount: 100, reference: "Sahih Muslim", virtue: "Whoever sends blessings upon the Prophet once, Allah blesses him ten times."
+      }
+    ];
+
+    // =========================================================================
+    // STATE & LOCAL STORAGE PERSISTENCE (Daily auto-reset matching Android app)
+    // =========================================================================
+    const STORAGE_KEY = "azkar_webapp_state_v1";
+
+    function getTodayDateString() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDefaultCategoryByTime() {
+      const h = new Date().getHours();
+      if (h >= 4 && h < 15) return "MORNING";
+      if (h >= 15 && h < 21) return "EVENING";
+      return "SLEEP";
+    }
+
+    function loadState() {
+      const today = getTodayDateString();
+      const defaults = {
+        date: today,
+        selectedCategory: getDefaultCategoryByTime(),
+        counts: {},
+        lastIndexByCategory: {},
+        showTitle: true,
+        showTranslation: false,
+        volumeCountEnabled: true,
+        vibrationIntensity: "STRONG", // OFF | LIGHT | STRONG
+        keepScreenAwake: true,
+        viewMode: "FOCUSED", // FOCUSED | LIST
+        theme: "DARK", // DARK | LIGHT | SEPIA
+        customAzkar: []
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        const merged = { ...defaults, ...parsed };
+        // Clean new-day reset for counts & daily reading position
+        if (merged.date !== today) {
+          merged.date = today;
+          merged.counts = {};
+          merged.lastIndexByCategory = {};
+        }
+        return merged;
+      } catch {
+        return defaults;
+      }
+    }
+
+    let state = loadState();
+    let showSettingsPanel = false;
+    let showCategoryDropdown = false;
+    let slideDirection = ""; // 'next' | 'prev' | ''
+    let autoAdvanceTimer = null;
+    let wakeLockSentinel = null;
+    let toastTimer = null;
+
+    function saveState() {
+      state.date = getTodayDateString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    // =========================================================================
+    // SCREEN WAKE LOCK (Keep Screen Active for 3+ min)
+    // =========================================================================
+    async function syncWakeLock() {
+      if (!('wakeLock' in navigator)) return;
+      try {
+        if (state.keepScreenAwake && document.visibilityState === 'visible') {
+          if (!wakeLockSentinel) {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+            wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+          }
+        } else if (!state.keepScreenAwake && wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch {}
+    }
+
+    document.addEventListener('visibilitychange', syncWakeLock);
+
+    // =========================================================================
+    // APP-CONTROLLED VIBRATION (Off / Light / Strong)
+    // =========================================================================
+    function triggerAppVibration(intensity) {
+      if (intensity === "OFF") return;
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        if (intensity === "LIGHT") {
+          navigator.vibrate(35);
+        } else if (intensity === "STRONG") {
+          navigator.vibrate(180);
+        }
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1700);
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function getAzkarForCategory(catKey) {
+      const built = BUILTIN_AZKAR.filter(a => a.category === catKey);
+      const custom = (state.customAzkar || []).filter(a => a.category === catKey);
+      return [...built, ...custom];
+    }
+
+    function getCurrentIndex(catKey, listLen) {
+      const saved = state.lastIndexByCategory[catKey] ?? 0;
+      return listLen > 0 ? Math.max(0, Math.min(saved, listLen - 1)) : 0;
+    }
+
+    function setCurrentIndex(idx, dir = "") {
+      const list = getAzkarForCategory(state.selectedCategory);
+      if (list.length === 0) return;
+      const clamped = Math.max(0, Math.min(idx, list.length - 1));
+      slideDirection = dir;
+      state.lastIndexByCategory[state.selectedCategory] = clamped;
+      saveState();
+      renderMain();
+    }
+
+    function isRTLText(str) {
+      return /[\u0600-\u06FF\u0750-\u077F]/.test(str || "");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // CORE COUNTING LOGIC (Exact match to AzkarScreen.kt)
+    // =========================================================================
+    function performIncrement(azkar, fromVolumeButton) {
+      const currentCount = state.counts[azkar.id] || 0;
+      const wasCompleted = currentCount >= azkar.targetCount;
+      const newCount = Math.min(currentCount + 1, azkar.targetCount * 10);
+      state.counts[azkar.id] = newCount;
+      saveState();
+
+      const list = getAzkarForCategory(state.selectedCategory);
+      const curIdx = getCurrentIndex(state.selectedCategory, list.length);
+
+      // Vibrate ONLY on last count if target >= 3 AND when using volume/key buttons AND vibration != OFF
+      if (!wasCompleted && newCount >= azkar.targetCount) {
+        if (fromVolumeButton && azkar.targetCount >= 3 && state.vibrationIntensity !== "OFF") {
+          triggerAppVibration(state.vibrationIntensity);
+        }
+
+        // Auto-advance to next Dua in Focused mode after 380ms graceful pause
+        if (state.viewMode === "FOCUSED") {
+          clearTimeout(autoAdvanceTimer);
+          autoAdvanceTimer = setTimeout(() => {
+            const latestList = getAzkarForCategory(state.selectedCategory);
+            const latestIdx = getCurrentIndex(state.selectedCategory, latestList.length);
+            if (latestIdx + 1 < latestList.length) {
+              setCurrentIndex(latestIdx + 1, "next");
+            }
+          }, 380);
+        }
+      }
+
+      slideDirection = "";
+      renderMain();
+    }
+
+    function resetAzkar(azkarId) {
+      state.counts[azkarId] = 0;
+      saveState();
+      slideDirection = "";
+      renderMain();
+    }
+
+    // =========================================================================
+    // RENDERING
+    // =========================================================================
+    function applyTheme() {
+      document.body.classList.remove("theme-light", "theme-sepia");
+      if (state.theme === "LIGHT") document.body.classList.add("theme-light");
+      else if (state.theme === "SEPIA") document.body.classList.add("theme-sepia");
+    }
+
+    function renderHeaderControls() {
+      // Quick Vibration Button
+      const btnVib = document.getElementById("btnQuickVibration");
+      btnVib.innerHTML = ICONS.vibration;
+      btnVib.className = "icon-circle-btn " + (
+        state.vibrationIntensity === "STRONG" ? "active" :
+        state.vibrationIntensity === "LIGHT" ? "vib-light" : "vib-off"
+      );
+      btnVib.title = `Vibration: ${state.vibrationIntensity}`;
+
+      // Settings Button
+      const btnSet = document.getElementById("btnSettingsToggle");
+      btnSet.innerHTML = showSettingsPanel ? ICONS.tune : ICONS.settings;
+      btnSet.className = "icon-circle-btn" + (showSettingsPanel ? " active" : "");
+
+      // Settings Panel Visibility & Switches
+      document.getElementById("settingsCollapse").classList.toggle("open", showSettingsPanel);
+      document.getElementById("switchShowTitle").classList.toggle("checked", state.showTitle);
+      document.getElementById("switchShowTranslation").classList.toggle("checked", state.showTranslation);
+      document.getElementById("switchVolumeCount").classList.toggle("checked", state.volumeCountEnabled);
+      document.getElementById("switchKeepAwake").classList.toggle("checked", state.keepScreenAwake);
+
+      const vibIcon = document.getElementById("vibSettingIcon");
+      vibIcon.style.color = state.vibrationIntensity !== "OFF" ? "var(--gold)" : "var(--on-surface-variant)";
+
+      // Vibration Chips
+      const vibContainer = document.getElementById("vibrationChips");
+      const vibModes = [
+        { key: "OFF", label: "Off" },
+        { key: "LIGHT", label: "Light" },
+        { key: "STRONG", label: "Strong" }
+      ];
+      vibContainer.innerHTML = vibModes.map(m => {
+        const sel = state.vibrationIntensity === m.key;
+        return `<button type="button" class="filter-chip ${sel ? 'selected' : ''}" data-vib="${m.key}">
+          ${sel ? ICONS.check : ''}${m.label}
+        </button>`;
+      }).join("");
+      vibContainer.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => {
+          state.vibrationIntensity = btn.dataset.vib;
+          saveState();
+          triggerAppVibration(state.vibrationIntensity);
+          renderHeaderControls();
+          showToast(`Vibration: ${btn.textContent.trim()}`);
+        };
+      });
+
+      // Theme Chips
+      const themeContainer = document.getElementById("themeChips");
+      const themes = [
+        { key: "DARK", label: "Dark" },
+        { key: "LIGHT", label: "Light" },
+        { key: "SEPIA", label: "Sepia" }
+      ];
+      themeContainer.innerHTML = themes.map(t => {
+        const sel = state.theme === t.key;
+        return `<button type="button" class="filter-chip ${sel ? 'selected' : ''}" data-theme="${t.key}">
+          ${sel ? ICONS.check : ''}${t.label}
+        </button>`;
+      }).join("");
+      themeContainer.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => {
+          state.theme = btn.dataset.theme;
+          saveState();
+          applyTheme();
+          renderHeaderControls();
+        };
+      });
+
+      // View Mode Toggle Button
+      const btnMode = document.getElementById("btnToggleViewMode");
+      btnMode.textContent = state.viewMode === "FOCUSED" ? "Switch to Full List" : "Switch to 1-Dua Mode";
+    }
+
+    function renderCategorySelector() {
+      const cat = CATEGORIES.find(c => c.key === state.selectedCategory) || CATEGORIES[0];
+      const list = getAzkarForCategory(cat.key);
+
+      document.getElementById("selectedCatIcon").innerHTML = ICONS[cat.icon];
+      document.getElementById("selectedCatEn").textContent = cat.titleEnglish;
+      document.getElementById("selectedCatCount").textContent = `${list.length} Duas`;
+      document.getElementById("selectedCatAr").textContent = cat.titleArabic;
+      document.getElementById("categoryBox").classList.toggle("open", showCategoryDropdown);
+
+      const menu = document.getElementById("categoryDropdownMenu");
+      menu.innerHTML = CATEGORIES.map(c => {
+        const count = getAzkarForCategory(c.key).length;
+        const sel = c.key === state.selectedCategory;
+        return `
+          <button type="button" class="cat-dropdown-item ${sel ? 'selected' : ''}" data-cat="${c.key}">
+            <div class="cat-drop-left">
+              <div class="cat-drop-icon">${ICONS[c.icon]}</div>
+              <div>
+                <div class="cat-drop-en">${c.titleEnglish}</div>
+                <div class="cat-drop-sub arabic" style="text-align:left">${c.titleArabic} • ${count} Duas</div>
+              </div>
+            </div>
+            ${sel ? `<span style="color:var(--gold)">${ICONS.check}</span>` : ''}
+          </button>
+        `;
+      }).join("");
+
+      menu.querySelectorAll(".cat-dropdown-item").forEach(btn => {
+        btn.onclick = () => {
+          state.selectedCategory = btn.dataset.cat;
+          showCategoryDropdown = false;
+          slideDirection = "";
+          saveState();
+          renderAll();
+        };
+      });
+    }
+
+    function renderMain() {
+      const main = document.getElementById("mainArea");
+      const list = getAzkarForCategory(state.selectedCategory);
+
+      if (list.length === 0) {
+        main.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:34px">🤲</div>
+            <div style="font-size:15px;font-weight:600;color:var(--on-surface)">No Duas found for this category yet.</div>
+            <div style="font-size:13px">You can add your own custom Prophetic Duas anytime.</div>
+            <button class="small-action-btn" style="flex:none;padding:10px 18px" id="btnEmptyAdd">+ Add Custom Dua</button>
+          </div>
+        `;
+        document.getElementById("btnEmptyAdd").onclick = openCustomModal;
+        return;
+      }
+
+      if (state.viewMode === "LIST") {
+        renderListMode(main, list);
+      } else {
+        renderFocusedMode(main, list);
+      }
+    }
+
+    function renderFocusedMode(main, list) {
+      const safeIdx = getCurrentIndex(state.selectedCategory, list.length);
+      const dua = list[safeIdx];
+      const count = state.counts[dua.id] || 0;
+      const isDone = count >= dua.targetCount;
+      const completedInCat = list.filter(a => (state.counts[a.id] || 0) >= a.targetCount).length;
+      const pct = Math.min(100, Math.round((completedInCat / list.length) * 100));
+      const animClass = slideDirection === "next" ? "anim-next" : slideDirection === "prev" ? "anim-prev" : "";
+
+      const titleBadgeHtml = (state.showTitle && dua.title)
+        ? `<span class="title-badge ${isRTLText(dua.title) ? 'arabic' : ''}">${escapeHtml(dua.title)}</span>`
+        : `<span class="dua-num-badge">Dua #${safeIdx + 1}</span>`;
+
+      const customBadgeHtml = dua.isCustom ? `<span class="custom-badge">Custom</span>` : "";
+      const refHtml = dua.reference ? `<span class="ref-text">${escapeHtml(dua.reference)}</span>` : "";
+      const resetHtml = count > 0
+        ? `<button class="reset-icon-btn" id="btnResetCurrent" title="Reset Count" aria-label="Reset Count">${ICONS.refresh}</button>`
+        : "";
+
+      const translitHtml = dua.transliteration
+        ? `<div class="transliteration-text">${escapeHtml(dua.transliteration)}</div>`
+        : "";
+
+      const translHtml = (state.showTranslation && dua.translation)
+        ? `<div class="translation-box ${isRTLText(dua.translation) ? 'rtl-text' : ''}">${escapeHtml(dua.translation)}</div>`
+        : "";
+
+      const virtueHtml = dua.virtue
+        ? `<div class="virtue-box">✨ ${escapeHtml(dua.virtue)}</div>`
+        : "";
+
+      main.innerHTML = `
+        <div class="session-bar">
+          <div class="session-bar-top">
+            <div class="session-pills">
+              <button type="button" class="dua-index-pill" id="btnTopJump">
+                ${ICONS.focus}
+                <span>Dua ${safeIdx + 1} of ${list.length}</span>
+              </button>
+              ${isDone ? `<span class="done-pill">${ICONS.checkCircle} Done</span>` : ""}
+            </div>
+            <span class="session-completed-text">${completedInCat} / ${list.length} Completed</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct}%"></div>
+          </div>
+        </div>
+
+        <div class="focused-wrapper">
+          <div class="focused-card ${isDone ? 'is-done' : ''} ${animClass}" id="focusedCard">
+            <div>
+              <div class="card-meta-row">
+                <div class="meta-badges">${titleBadgeHtml}${customBadgeHtml}</div>
+                <div class="meta-right">${refHtml}${resetHtml}</div>
+              </div>
+              <div class="arabic-box arabic">${escapeHtml(dua.arabicText)}</div>
+              ${translitHtml}
+              ${translHtml}
+              ${virtueHtml}
+            </div>
+
+            <div class="tap-btn-area">
+              <button type="button" class="big-tap-btn ${isDone ? 'is-done' : ''}" id="btnFocusedTap">
+                <div class="tap-btn-left">
+                  <div class="tap-icon-circle">${isDone ? ICONS.check : ICONS.touch}</div>
+                  <div>
+                    <div class="tap-main-label">${isDone ? 'Completed! (Target Met)' : 'Tap to Count (+1)'}</div>
+                    <div class="tap-sub-label">${isDone ? 'Auto-advancing to next...' : `Target: ${dua.targetCount} times`}</div>
+                  </div>
+                </div>
+                <div class="tap-counter-badge">${count} / ${dua.targetCount}</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav-bar">
+          <button type="button" class="nav-prev-btn" id="btnPrevDua" ${safeIdx === 0 ? 'disabled' : ''}>
+            ${ICONS.arrowBack}<span>Prev</span>
+          </button>
+          <button type="button" class="nav-jump-pill" id="btnBottomJump">
+            ${ICONS.viewAgenda}<span>${safeIdx + 1} / ${list.length}</span>
+          </button>
+          <button type="button" class="nav-next-btn" id="btnNextDua" ${safeIdx >= list.length - 1 ? 'disabled' : ''}>
+            <span>Next</span>${ICONS.arrowFwd}
+          </button>
+        </div>
+      `;
+
+      // Bind handlers
+      document.getElementById("btnFocusedTap").onclick = () => performIncrement(dua, false);
+      document.getElementById("btnPrevDua").onclick = () => setCurrentIndex(safeIdx - 1, "prev");
+      document.getElementById("btnNextDua").onclick = () => setCurrentIndex(safeIdx + 1, "next");
+      document.getElementById("btnTopJump").onclick = openJumpModal;
+      document.getElementById("btnBottomJump").onclick = openJumpModal;
+      const resetBtn = document.getElementById("btnResetCurrent");
+      if (resetBtn) resetBtn.onclick = () => resetAzkar(dua.id);
+
+      // Touch swipe navigation on focused card
+      const cardEl = document.getElementById("focusedCard");
+      let startX = 0, startY = 0;
+      cardEl.addEventListener("touchstart", e => {
+        startX = e.changedTouches[0].clientX;
+        startY = e.changedTouches[0].clientY;
+      }, { passive: true });
+      cardEl.addEventListener("touchend", e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && safeIdx < list.length - 1) setCurrentIndex(safeIdx + 1, "next");
+          else if (dx > 0 && safeIdx > 0) setCurrentIndex(safeIdx - 1, "prev");
+        }
+      }, { passive: true });
+    }
+
+    function renderListMode(main, list) {
+      const completedInCat = list.filter(a => (state.counts[a.id] || 0) >= a.targetCount).length;
+      const pct = Math.min(100, Math.round((completedInCat / list.length) * 100));
+
+      const cardsHtml = list.map((azkar, idx) => {
+        const count = state.counts[azkar.id] || 0;
+        const isDone = count >= azkar.targetCount;
+        const cardPct = Math.min(100, Math.round((count / azkar.targetCount) * 100));
+
+        return `
+          <div class="list-card ${isDone ? 'is-done' : ''}">
+            ${state.showTitle && azkar.title ? `<div style="margin-bottom:10px"><span class="title-badge ${isRTLText(azkar.title) ? 'arabic' : ''}">${escapeHtml(azkar.title)}</span></div>` : ''}
+            <div class="card-meta-row" style="margin-bottom:10px">
+              <div class="meta-badges">
+                ${azkar.isCustom ? `<span class="custom-badge">Custom</span>` : ''}
+                ${isDone
+                  ? `<span style="display:inline-flex;align-items:center;gap:5px;color:var(--gold);font-size:12px;font-weight:700">${ICONS.checkCircle} Completed</span>`
+                  : `<span style="color:var(--primary);font-size:12px;font-weight:600">Target: ${azkar.targetCount}x</span>`}
+              </div>
+              <div class="meta-right">
+                ${azkar.reference ? `<span class="ref-text">${escapeHtml(azkar.reference)}</span>` : ''}
+                ${count > 0 ? `<button class="reset-icon-btn" data-reset="${azkar.id}" title="Reset">${ICONS.refresh}</button>` : ''}
+              </div>
+            </div>
+
+            <div class="arabic" style="font-size:23px;line-height:40px;text-align:right;white-space:pre-line;color:var(--on-surface)">${escapeHtml(azkar.arabicText)}</div>
+            ${azkar.transliteration ? `<div class="transliteration-text">${escapeHtml(azkar.transliteration)}</div>` : ''}
+            ${state.showTranslation && azkar.translation ? `<div class="translation-box ${isRTLText(azkar.translation) ? 'rtl-text' : ''}">${escapeHtml(azkar.translation)}</div>` : ''}
+            ${azkar.virtue ? `<div class="virtue-box">✨ ${escapeHtml(azkar.virtue)}</div>` : ''}
+
+            <div class="list-card-progress"><div class="list-card-progress-fill" style="width:${cardPct}%"></div></div>
+            <div class="list-card-footer">
+              <span class="list-count-text">${count} / ${azkar.targetCount}</span>
+              <button type="button" class="list-tap-btn" data-inc="${azkar.id}">
+                ${isDone ? ICONS.check : ICONS.touch}
+                <span>${isDone ? 'Done' : 'Tap (+1)'}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      main.innerHTML = `
+        <div class="session-bar">
+          <div class="session-bar-top">
+            <span class="session-completed-text" style="color:var(--gold);font-weight:700">Full List View</span>
+            <span class="session-completed-text">${completedInCat} / ${list.length} Completed</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="list-wrapper">
+          <div class="focused-banner" id="btnSwitchFocusedBanner">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="color:var(--gold)">${ICONS.focus}</span>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--gold)">Focused 1-Dua Mode Available</div>
+                <div style="font-size:11.5px;color:var(--on-surface-variant)">Tap to read Duas one-by-one with automatic progression</div>
+              </div>
+            </div>
+            <span style="color:var(--gold)">${ICONS.arrowFwd}</span>
+          </div>
+          ${cardsHtml}
+        </div>
+      `;
+
+      document.getElementById("btnSwitchFocusedBanner").onclick = () => {
+        state.viewMode = "FOCUSED";
+        saveState();
+        renderAll();
+      };
+      main.querySelectorAll("[data-inc]").forEach(btn => {
+        btn.onclick = () => {
+          const item = list.find(a => a.id === btn.dataset.inc);
+          if (item) performIncrement(item, false);
+        };
+      });
+      main.querySelectorAll("[data-reset]").forEach(btn => {
+        btn.onclick = () => resetAzkar(btn.dataset.reset);
+      });
+    }
+
+    // =========================================================================
+    // JUMP BOTTOM SHEET & CUSTOM DUA MODAL
+    // =========================================================================
+    function openJumpModal() {
+      const list = getAzkarForCategory(state.selectedCategory);
+      const curIdx = getCurrentIndex(state.selectedCategory, list.length);
+      const completed = list.filter(a => (state.counts[a.id] || 0) >= a.targetCount).length;
+
+      document.getElementById("jumpSheetTitle").textContent = `Jump to Dua (${list.length} Total)`;
+      document.getElementById("jumpSheetCompleted").textContent = `${completed} Completed`;
+
+      const container = document.getElementById("jumpList");
+      container.innerHTML = list.map((item, idx) => {
+        const count = state.counts[item.id] || 0;
+        const isDone = count >= item.targetCount;
+        const isSel = idx === curIdx;
+        const snippet = item.arabicText.replace(/\n/g, " ").slice(0, 48) + (item.arabicText.length > 48 ? "..." : "");
+        const title = item.title ? item.title : `Dua #${idx + 1}`;
+        return `
+          <button type="button" class="jump-item ${isSel ? 'selected' : ''} ${isDone ? 'is-done' : ''}" data-idx="${idx}">
+            <div class="jump-left">
+              <div class="jump-circle">${isDone ? ICONS.check : (idx + 1)}</div>
+              <div class="jump-text">
+                <div class="jump-item-title ${isRTLText(title) ? 'arabic' : ''}">${escapeHtml(title)}</div>
+                <div class="jump-item-ar arabic">${escapeHtml(snippet)}</div>
+              </div>
+            </div>
+            <span class="jump-count">${count} / ${item.targetCount}</span>
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".jump-item").forEach(btn => {
+        btn.onclick = () => {
+          const target = parseInt(btn.dataset.idx, 10);
+          document.getElementById("jumpModal").classList.remove("open");
+          setCurrentIndex(target, target > curIdx ? "next" : "prev");
+        };
+      });
+
+      document.getElementById("jumpModal").classList.add("open");
+    }
+
+    function openCustomModal() {
+      showSettingsPanel = false;
+      renderHeaderControls();
+      document.getElementById("customCategory").value = state.selectedCategory;
+      document.getElementById("customModal").classList.add("open");
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderHeaderControls();
+      renderCategorySelector();
+      renderMain();
+      syncWakeLock();
+    }
+
+    // =========================================================================
+    // GLOBAL EVENT LISTENERS
+    // =========================================================================
+    document.getElementById("btnQuickVibration").onclick = () => {
+      const order = ["OFF", "LIGHT", "STRONG"];
+      const next = order[(order.indexOf(state.vibrationIntensity) + 1) % order.length];
+      state.vibrationIntensity = next;
+      saveState();
+      triggerAppVibration(next);
+      renderHeaderControls();
+      const label = next === "OFF" ? "Off" : next === "LIGHT" ? "Light" : "Strong";
+      showToast(`Vibration: ${label}`);
+    };
+
+    document.getElementById("btnSettingsToggle").onclick = () => {
+      showSettingsPanel = !showSettingsPanel;
+      showCategoryDropdown = false;
+      renderHeaderControls();
+      renderCategorySelector();
+    };
+
+    document.getElementById("rowShowTitle").onclick = () => {
+      state.showTitle = !state.showTitle;
+      saveState();
+      renderHeaderControls();
+      renderMain();
+    };
+
+    document.getElementById("rowShowTranslation").onclick = () => {
+      state.showTranslation = !state.showTranslation;
+      saveState();
+      renderHeaderControls();
+      renderMain();
+    };
+
+    document.getElementById("rowVolumeCount").onclick = () => {
+      state.volumeCountEnabled = !state.volumeCountEnabled;
+      saveState();
+      renderHeaderControls();
+    };
+
+    document.getElementById("rowKeepAwake").onclick = () => {
+      state.keepScreenAwake = !state.keepScreenAwake;
+      saveState();
+      renderHeaderControls();
+      syncWakeLock();
+      showToast(state.keepScreenAwake ? "Keep Screen Active: ON" : "Keep Screen Active: OFF");
+    };
+
+    document.getElementById("btnToggleViewMode").onclick = () => {
+      state.viewMode = state.viewMode === "FOCUSED" ? "LIST" : "FOCUSED";
+      showSettingsPanel = false;
+      saveState();
+      renderAll();
+    };
+
+    document.getElementById("btnOpenAddCustom").onclick = openCustomModal;
+    document.getElementById("btnCloseCustom").onclick = () => document.getElementById("customModal").classList.remove("open");
+
+    document.getElementById("customDuaForm").onsubmit = (e) => {
+      e.preventDefault();
+      const arabic = document.getElementById("customArabic").value.trim();
+      if (!arabic) return;
+      const cat = document.getElementById("customCategory").value;
+      const newDua = {
+        id: "custom_" + Date.now(),
+        category: cat,
+        title: document.getElementById("customTitle").value.trim(),
+        arabicText: arabic,
+        transliteration: "",
+        translation: document.getElementById("customTranslation").value.trim(),
+        targetCount: Math.max(1, parseInt(document.getElementById("customTarget").value, 10) || 1),
+        reference: "",
+        virtue: "",
+        isCustom: true
+      };
+      state.customAzkar = [...(state.customAzkar || []), newDua];
+      state.selectedCategory = cat;
+      const list = getAzkarForCategory(cat);
+      state.lastIndexByCategory[cat] = list.length - 1;
+      saveState();
+      e.target.reset();
+      document.getElementById("customModal").classList.remove("open");
+      renderAll();
+      showToast("Custom Dua Added");
+    };
+
+    document.getElementById("categoryTrigger").onclick = (e) => {
+      e.stopPropagation();
+      showCategoryDropdown = !showCategoryDropdown;
+      renderCategorySelector();
+    };
+
+    document.addEventListener("click", (e) => {
+      if (showCategoryDropdown && !document.getElementById("categoryBox").contains(e.target)) {
+        showCategoryDropdown = false;
+        renderCategorySelector();
+      }
+    });
+
+    document.getElementById("jumpModal").onclick = () => document.getElementById("jumpModal").classList.remove("open");
+    document.getElementById("customModal").onclick = () => document.getElementById("customModal").classList.remove("open");
+
+    // Keyboard & Volume Key Support (+ / - / VolumeUp / VolumeDown / Space / Arrows)
+    document.addEventListener("keydown", (e) => {
+      if (e.repeat) return; // Long press counts as 1, matching Android app
+      if (document.getElementById("customModal").classList.contains("open")) return;
+      if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+
+      const list = getAzkarForCategory(state.selectedCategory);
+      if (list.length === 0) return;
+      const curIdx = getCurrentIndex(state.selectedCategory, list.length);
+
+      if (state.volumeCountEnabled && ["+", "=", "-", "_", "AudioVolumeUp", "AudioVolumeDown", " ", "ArrowUp", "ArrowDown"].includes(e.key)) {
+        e.preventDefault();
+        performIncrement(list[curIdx], true);
+      } else if (state.viewMode === "FOCUSED" && e.key === "ArrowRight") {
+        if (curIdx < list.length - 1) setCurrentIndex(curIdx + 1, "next");
+      } else if (state.viewMode === "FOCUSED" && e.key === "ArrowLeft") {
+        if (curIdx > 0) setCurrentIndex(curIdx - 1, "prev");
+      } else if (e.key === "Escape") {
+        document.getElementById("jumpModal").classList.remove("open");
+        showCategoryDropdown = false;
+        showSettingsPanel = false;
+        renderHeaderControls();
+        renderCategorySelector();
+      }
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
